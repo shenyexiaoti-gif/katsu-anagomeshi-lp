@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>広島名物 活（かつ）あなごめし ｜ 百二十五年の物語と二度焼きの手仕事 ｜ 広島駅弁当株式会社</title>
-  <meta name="description" content="広島駅構内の厨房で素焼きと秘伝ダレの二度焼きで仕上げる『活（かつ）あなごめし』。明治三十四年創業・広島駅弁当が紡ぐ百二十五年の歴史と職人の手仕事をご紹介します。">
+  <title>広島名物 活（かつ）あなごめし ｜ 広島駅構内厨房・二度焼きの記憶 ｜ 広島駅弁当株式会社</title>
+  <meta name="description" content="金の紐を解き、八角の折箱を開けた瞬間に立ちのぼる焼き穴子と経木の香り。明治三十四年創業・広島駅弁当が駅の厨房で二度焼きする『活（かつ）あなごめし』の物語。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- QR Code Generator (Lightweight CDN for real scannable QR on card preview) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
   <style>
     :root {
@@ -18,13 +17,12 @@
       --aisumi: #11141a;
       --card-surface: rgba(255, 255, 255, 0.028);
       --gold: #c5a059;
-      --gold-bright: #e0be78;
+      --gold-bright: #e2c17c;
       --gold-line: rgba(197, 160, 89, 0.28);
-      --gold-faint: rgba(197, 160, 89, 0.12);
       --shu: #b8262a;
       --ivory: #f4efe6;
-      --muted: #a8a093;
-      --dim: #736d63;
+      --muted: #b3ab9d;
+      --dim: #7d766b;
     }
 
     * { box-sizing: border-box; }
@@ -35,7 +33,7 @@
       color: var(--ivory);
       font-family: "Shippori Mincho", "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif;
       line-height: 2.05;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.055em;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
@@ -51,7 +49,7 @@
       opacity: 0.72;
     }
 
-    /* Opening Curtain Reveal */
+    /* Opening Curtain */
     .curtain {
       position: fixed;
       inset: 0;
@@ -59,7 +57,7 @@
       z-index: 999;
       display: grid;
       place-items: center;
-      transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.1s;
+      transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.05s;
     }
     .curtain.hidden {
       opacity: 0;
@@ -68,7 +66,7 @@
     }
     .curtain-inner {
       text-align: center;
-      animation: curtainPulse 1.4s ease forwards;
+      animation: curtainPulse 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .curtain-inner span {
       display: block;
@@ -78,7 +76,7 @@
       margin-bottom: 12px;
     }
     .curtain-inner strong {
-      font-size: 22px;
+      font-size: 23px;
       font-weight: 500;
       letter-spacing: 0.24em;
       color: var(--ivory);
@@ -89,7 +87,7 @@
       100% { opacity: 1; }
     }
 
-    /* Sticky Top Navigation & Mode Bar */
+    /* Sticky Minimal Header */
     .site-header {
       position: fixed;
       top: 0;
@@ -103,7 +101,6 @@
       background: linear-gradient(to bottom, rgba(7,7,8,0.92) 0%, rgba(7,7,8,0.68) 100%);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid rgba(197, 160, 89, 0.16);
-      transition: background 0.3s;
     }
     .brand-id {
       display: flex;
@@ -152,7 +149,7 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      transition: all 0.25s ease;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .pill-btn:hover, .pill-btn.active {
       background: var(--gold);
@@ -161,7 +158,7 @@
       font-weight: 600;
     }
 
-    /* Animated Audio Equalizer Bars */
+    /* Animated Equalizer */
     .eq-bars {
       display: inline-flex;
       align-items: flex-end;
@@ -174,7 +171,6 @@
       height: 3px;
       background: currentColor;
       border-radius: 1px;
-      transition: height 0.2s;
     }
     body.sound-on .eq-bars i:nth-child(1) { animation: eqBounce 0.65s infinite ease-in-out 0.0s; }
     body.sound-on .eq-bars i:nth-child(2) { animation: eqBounce 0.55s infinite ease-in-out 0.15s; }
@@ -185,7 +181,7 @@
       50% { height: 12px; }
     }
 
-    /* ==================== HERO (FV) ==================== */
+    /* ==================== HERO (FV: 4 Elements Complete) ==================== */
     .hero {
       position: relative;
       min-height: 100svh;
@@ -193,7 +189,7 @@
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: 92px 20px 36px;
+      padding: 88px 20px 32px;
       overflow: hidden;
       background: #050506;
     }
@@ -207,7 +203,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: brightness(0.46) contrast(1.18) saturate(1.06);
+      filter: brightness(0.45) contrast(1.18) saturate(1.06);
       transform: scale(1.05);
       animation: slowBreath 18s ease-in-out infinite alternate;
     }
@@ -220,21 +216,23 @@
       inset: 0;
       z-index: 1;
       background:
-        radial-gradient(circle at 50% 44%, rgba(8,8,10,0.22) 0%, rgba(7,7,8,0.84) 78%),
-        linear-gradient(to bottom, rgba(7,7,8,0.78) 0%, transparent 25%, transparent 70%, var(--obsidian) 100%);
+        radial-gradient(circle at 50% 44%, rgba(8,8,10,0.20) 0%, rgba(7,7,8,0.86) 78%),
+        linear-gradient(to bottom, rgba(7,7,8,0.78) 0%, transparent 25%, transparent 68%, var(--obsidian) 100%);
     }
 
+    /* FV Element 1: Who it's for + Element 3: Proof */
     .hero-kicker {
       position: relative;
       z-index: 4;
       font-size: 11.5px;
-      letter-spacing: 0.3em;
+      letter-spacing: 0.24em;
       color: var(--gold-bright);
       padding: 5px 18px;
       border-top: 1px solid var(--gold-line);
       border-bottom: 1px solid var(--gold-line);
+      text-align: center;
       opacity: 0;
-      animation: fadeUp 1.2s ease 0.5s forwards;
+      animation: fadeUp 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
     }
 
     .hero-stage {
@@ -245,14 +243,14 @@
       align-items: center;
       justify-content: center;
       gap: clamp(18px, 4vw, 48px);
-      margin: 16px 0;
+      margin: 14px 0;
     }
     .hero-calligraphy-wrap {
       position: relative;
-      width: clamp(210px, 34vw, 320px);
+      width: clamp(205px, 33vw, 310px);
       opacity: 0;
-      animation: brushReveal 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.7s forwards;
-      filter: drop-shadow(0 12px 32px rgba(0,0,0,0.9));
+      animation: brushReveal 1.75s cubic-bezier(0.16, 1, 0.3, 1) 0.65s forwards;
+      filter: drop-shadow(0 12px 32px rgba(0,0,0,0.92));
     }
     .hero-calligraphy-wrap img {
       width: 100%;
@@ -268,62 +266,64 @@
 
     .hero-ruby-tag {
       font-size: 12px;
-      letter-spacing: 0.28em;
+      letter-spacing: 0.26em;
       color: var(--gold);
       opacity: 0;
-      animation: fadeUp 1.3s ease 1.1s forwards;
+      animation: fadeUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) 1.0s forwards;
     }
+    /* FV Element 2: Benefit / Unique Value */
     .hero-catch {
       font-size: clamp(16px, 2.3vw, 21px);
-      letter-spacing: 0.24em;
-      line-height: 2.25;
+      letter-spacing: 0.22em;
+      line-height: 2.2;
       color: #f2ece1;
-      height: 285px;
-      text-shadow: 0 4px 20px rgba(0,0,0,0.9);
+      height: 280px;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.92);
       opacity: 0;
-      animation: fadeUp 1.4s ease 1.25s forwards;
+      animation: fadeUp 1.3s cubic-bezier(0.22, 1, 0.36, 1) 1.15s forwards;
     }
 
+    /* FV Element 4: Clear Next Action + Scene-First Lead (No greeting/preview) */
     .hero-bottom {
       position: relative;
       z-index: 4;
       text-align: center;
-      max-width: 620px;
+      max-width: 640px;
       opacity: 0;
-      animation: fadeUp 1.4s ease 1.5s forwards;
+      animation: fadeUp 1.3s cubic-bezier(0.22, 1, 0.36, 1) 1.4s forwards;
     }
     .sound-invite-btn {
-      background: rgba(12, 12, 14, 0.78);
+      background: rgba(12, 12, 14, 0.82);
       color: var(--gold-bright);
       border: 1px solid var(--gold);
-      padding: 10px 24px;
+      padding: 11px 26px;
       border-radius: 999px;
       font-family: inherit;
       font-size: 13px;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       box-shadow: 0 0 24px rgba(197, 160, 89, 0.18);
-      transition: all 0.3s ease;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .sound-invite-btn:hover {
       background: var(--gold);
-      color: #0a0a0a;
+      color: #090909;
       box-shadow: 0 0 32px rgba(197, 160, 89, 0.42);
     }
-    .hero-thank {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.9;
+    .hero-scene-lead {
+      font-size: 13.5px;
+      color: #d4cdc0;
+      line-height: 1.95;
       margin: 0;
     }
     .scroll-cue {
       width: 1px;
-      height: 44px;
-      margin: 14px auto 0;
+      height: 40px;
+      margin: 12px auto 0;
       background: linear-gradient(to bottom, var(--gold), transparent);
       position: relative;
       overflow: hidden;
@@ -347,11 +347,11 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ==================== SCROLL REVEAL MOTION ==================== */
+    /* Scroll Reveal Motion */
     .reveal {
       opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1), transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(26px);
+      transition: opacity 1.0s cubic-bezier(0.22, 1, 0.36, 1), transform 1.0s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .reveal.is-visible {
       opacity: 1;
@@ -363,13 +363,11 @@
       margin: 0 auto 36px;
       background: linear-gradient(90deg, transparent, var(--gold), transparent);
       transform: scaleX(0);
-      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .reveal.is-visible .gold-rule, .gold-rule.is-visible {
-      transform: scaleX(1);
-    }
+    .reveal.is-visible .gold-rule { transform: scaleX(1); }
 
-    /* ==================== SECTIONS COMMON ==================== */
+    /* Sections Common */
     .sec {
       position: relative;
       z-index: 4;
@@ -386,10 +384,7 @@
       background: linear-gradient(180deg, #0d0f14 0%, #12161f 50%, #090a0d 100%);
       border-top: 1px solid rgba(197, 160, 89, 0.18);
     }
-    .inner {
-      max-width: 940px;
-      margin: 0 auto;
-    }
+    .inner { max-width: 940px; margin: 0 auto; }
     .sec-kicker {
       display: block;
       text-align: center;
@@ -400,23 +395,23 @@
     }
     .sec-title {
       text-align: center;
-      font-size: clamp(22px, 3.5vw, 32px);
+      font-size: clamp(22px, 3.5vw, 31px);
       font-weight: 500;
       line-height: 1.65;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       margin: 0 0 22px;
       color: var(--ivory);
     }
     .prose-center {
-      max-width: 670px;
+      max-width: 660px;
       margin: 0 auto 44px;
       font-size: 15.5px;
-      line-height: 2.25;
-      color: #dad3c5;
+      line-height: 2.2;
+      color: #dcd5c7;
       text-align: justify;
     }
 
-    /* Prologue Product Showcase */
+    /* Prologue Showcase */
     .prologue-showcase {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -435,7 +430,7 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .media-frame:hover img { transform: scale(1.03); }
     .media-caption {
@@ -447,31 +442,63 @@
       background: linear-gradient(to top, rgba(5,5,6,0.92), transparent);
       font-size: 11.5px;
       color: var(--muted);
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
     }
 
-    /* Dual-Roast Sound Cinema Box */
-    .roast-cinema-panel {
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid var(--gold-line);
-      padding: 36px 28px;
-      margin-bottom: 56px;
+    /* 15s Brand CM Theater (No.28 CM Director Spec) */
+    .cm-theater {
+      border: 1px solid var(--gold);
+      background: #050506;
+      margin-bottom: 32px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.75);
     }
+    .cm-video-box {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      overflow: hidden;
+    }
+    .cm-video-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .cm-control-bar {
+      padding: 16px 22px;
+      background: #0b0b0d;
+      border-top: 1px solid var(--gold-line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .cm-meta strong {
+      display: block;
+      font-size: 15px;
+      color: var(--ivory);
+    }
+    .cm-meta span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Dual-Roast Archive */
     .roast-cinema-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 24px;
-      margin-top: 24px;
+      margin-bottom: 56px;
     }
     .cinema-card {
       border: 1px solid rgba(197, 160, 89, 0.22);
       background: #060607;
-      position: relative;
       overflow: hidden;
     }
     .cinema-card video {
       width: 100%;
-      height: 360px;
+      height: 340px;
       object-fit: cover;
       display: block;
     }
@@ -497,13 +524,13 @@
       background: transparent;
       color: var(--gold-bright);
       border: 1px solid var(--gold);
-      padding: 6px 12px;
+      padding: 7px 14px;
       border-radius: 4px;
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: 12px;
       cursor: pointer;
       white-space: nowrap;
-      transition: 0.2s;
+      transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .clip-audio-btn:hover, .clip-audio-btn.playing {
       background: var(--gold);
@@ -511,7 +538,7 @@
       font-weight: 600;
     }
 
-    /* Craft 4 Steps */
+    /* Craft 4 Pillars */
     .craft-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -531,7 +558,6 @@
       height: 320px;
       object-fit: cover;
       display: block;
-      filter: brightness(0.82) contrast(1.14) saturate(0.82);
       transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .craft-photo:hover img { transform: scale(1.04); }
@@ -561,10 +587,10 @@
       margin: 0;
       font-size: 14.5px;
       line-height: 2.1;
-      color: #ccc5b7;
+      color: #d0c9bb;
     }
 
-    /* Dark-Lacquer Interactive Oshinagaki */
+    /* Oshinagaki Interactive Map */
     .oshinagaki-grid {
       display: grid;
       grid-template-columns: 0.95fr 1.05fr;
@@ -580,13 +606,8 @@
       border: 1px solid var(--gold-line);
       box-shadow: 0 20px 50px rgba(0,0,0,0.65);
     }
-    .box-stage-inner {
-      position: relative;
-    }
-    .box-stage-inner img {
-      width: 100%;
-      display: block;
-    }
+    .box-stage-inner { position: relative; }
+    .box-stage-inner img { width: 100%; display: block; }
     .map-pin {
       position: absolute;
       width: 32px;
@@ -600,7 +621,6 @@
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.6);
       animation: pinPulse 2.4s infinite;
       transition: transform 0.25s, background 0.25s;
     }
@@ -622,11 +642,11 @@
       gap: 12px;
     }
     .oshi-card {
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(197, 160, 89, 0.16);
+      background: rgba(255, 255, 255, 0.028);
+      border: 1px solid rgba(197, 160, 89, 0.18);
       padding: 16px 20px;
       cursor: pointer;
-      transition: all 0.25s ease;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .oshi-card:hover, .oshi-card.active {
       background: rgba(197, 160, 89, 0.08);
@@ -658,9 +678,18 @@
     }
     .oshi-card p {
       margin: 0;
-      font-size: 13.8px;
+      font-size: 14px;
       line-height: 1.85;
-      color: var(--muted);
+      color: #cdc6b8;
+    }
+    /* Adjacent Disclaimer (Consumer Affairs Agency standard: readable size & contrast right next to claim) */
+    .adjacent-note {
+      margin-top: 8px !important;
+      padding-top: 8px;
+      border-top: 1px solid rgba(197, 160, 89, 0.2);
+      font-size: 12.5px !important;
+      color: #e2c992 !important;
+      line-height: 1.7 !important;
     }
 
     .tasting-box {
@@ -675,7 +704,7 @@
       margin-top: 22px;
     }
     .tasting-step {
-      background: rgba(255, 255, 255, 0.02);
+      background: rgba(255, 255, 255, 0.022);
       border-top: 2px solid var(--gold);
       padding: 22px 18px;
     }
@@ -693,9 +722,9 @@
     }
     .tasting-step p {
       margin: 0;
-      font-size: 13.5px;
+      font-size: 13.8px;
       line-height: 1.9;
-      color: var(--muted);
+      color: #cbc4b6;
     }
 
     /* Timeline 125 Years */
@@ -737,7 +766,7 @@
       margin: 0;
       font-size: 14px;
       line-height: 1.95;
-      color: #c2bba9;
+      color: #c8c1b2;
     }
 
     /* Philosophy Frame */
@@ -762,12 +791,12 @@
       color: var(--ivory);
     }
 
-    /* Epilogue Cards */
+    /* Epilogue & Single Focused CTA with Microcopy */
     .epilogue-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 26px;
-      margin-bottom: 36px;
+      margin-bottom: 44px;
     }
     .epi-card {
       background: var(--card-surface);
@@ -784,15 +813,8 @@
       overflow: hidden;
       border-bottom: 1px solid rgba(197, 160, 89, 0.15);
     }
-    .epi-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .epi-img.contain img {
-      object-fit: contain;
-      padding: 16px;
-    }
+    .epi-img img { width: 100%; height: 100%; object-fit: cover; }
+    .epi-img.contain img { object-fit: contain; padding: 16px; }
     .epi-body {
       padding: 26px;
       flex: 1;
@@ -817,28 +839,47 @@
       margin: 0 0 14px;
       font-size: 14px;
       line-height: 1.95;
-      color: var(--muted);
+      color: #cbc4b6;
     }
     .epi-legal {
-      font-size: 11.5px;
-      color: var(--dim);
-      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 12.5px;
+      color: #e2c992;
+      border-top: 1px solid rgba(197, 160, 89, 0.22);
       padding-top: 10px;
+      line-height: 1.7;
     }
 
+    /* Single Focused CTA Block (No.10 Copywriter §4-3 Microcopy Architecture) */
+    .single-cta-wrap {
+      text-align: center;
+      padding: 28px 20px;
+      border-top: 1px solid rgba(197, 160, 89, 0.18);
+    }
+    .microcopy-top {
+      font-size: 13px;
+      color: var(--gold-bright);
+      margin-bottom: 12px;
+      letter-spacing: 0.08em;
+    }
     .cta-outline {
       display: inline-block;
-      padding: 15px 40px;
+      padding: 16px 42px;
       border: 1px solid var(--gold);
       color: var(--ivory);
       text-decoration: none;
-      font-size: 14px;
-      letter-spacing: 0.16em;
-      transition: all 0.3s ease;
+      font-size: 14.5px;
+      letter-spacing: 0.12em;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .cta-outline:hover {
       background: var(--gold);
       color: #080808;
+      font-weight: 600;
+    }
+    .microcopy-bottom {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 12px;
     }
 
     /* Footer */
@@ -855,19 +896,15 @@
       max-width: 900px;
       margin: 0 auto 36px;
       padding: 20px 24px;
-      border: 1px solid rgba(255,255,255,0.1);
-      background: rgba(255,255,255,0.018);
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.02);
       line-height: 1.9;
     }
     .footer-sig {
       text-align: center;
       margin-bottom: 24px;
     }
-    .footer-sig img {
-      height: 44px;
-      width: auto;
-      opacity: 0.88;
-    }
+    .footer-sig img { height: 44px; width: auto; opacity: 0.9; }
     .footer-nav {
       display: flex;
       justify-content: center;
@@ -888,7 +925,7 @@
       color: var(--dim);
     }
 
-    /* ==================== QR CARD MODAL / VIEW ==================== */
+    /* QR Card Showcase */
     #card-showcase {
       display: none;
       position: relative;
@@ -905,7 +942,6 @@
       gap: 52px;
       margin-top: 36px;
     }
-    /* 55mm x 91mm scaled 5x -> 275px x 455px */
     .print-card {
       width: 275px;
       height: 455px;
@@ -957,7 +993,6 @@
       display: block;
     }
 
-    /* Language Toggle Support */
     [data-lang="en"] { display: none; }
     body.en [data-lang="ja"] { display: none; }
     body.en [data-lang="en"] { display: block; }
@@ -988,12 +1023,12 @@
   <!-- Opening Curtain -->
   <div class="curtain" id="curtain">
     <div class="curtain-inner">
-      <span>創業明治三十四年・廣島驛</span>
+      <span>創業明治三十四年・廣島驛構内厨房</span>
       <strong>活あなごめし</strong>
     </div>
   </div>
 
-  <!-- Subtle Ember & Steam Motion Graphics Canvas -->
+  <!-- Subtle Ember & Steam Motion Canvas -->
   <canvas id="ember-canvas" aria-hidden="true"></canvas>
 
   <!-- Fixed Minimal Header -->
@@ -1005,16 +1040,16 @@
 
     <div class="header-actions">
       <nav class="nav-links" id="lp-anchors">
-        <a href="#roast-live">焼きの映像</a>
+        <a href="#roast-live">十五秒映像</a>
         <a href="#craft">四つの手仕事</a>
         <a href="#oshinagaki">お品書き</a>
         <a href="#history">百二十五年史</a>
-        <a href="#philosophy">想い</a>
+        <a href="#philosophy">哲学</a>
       </nav>
 
       <button class="pill-btn" id="header-sound-btn" onclick="toggleGlobalSound()" title="焼きの音声をON/OFF">
         <span class="eq-bars"><i></i><i></i><i></i><i></i></span>
-        <span id="sound-label">焼きの音 OFF</span>
+        <span id="sound-label">焼き音 OFF</span>
       </button>
 
       <button class="pill-btn" id="mode-toggle-btn" onclick="toggleCardView()">
@@ -1028,7 +1063,7 @@
   <!-- ==================== MAIN BLACK LP ==================== -->
   <main id="lp-main">
 
-    <!-- SECTION 01: FIRST VIEW -->
+    <!-- SECTION 01: FIRST VIEW (FV 4 Elements: Who / Benefit / Proof / Next Action) -->
     <section class="hero" id="top">
       <div class="hero-video-wrap">
         <video id="hero-video" src="./assets/hero_grill_sizzle.mp4" poster="./assets/grill_closeup.jpg" autoplay muted loop playsinline preload="auto"></video>
@@ -1036,14 +1071,13 @@
       <div class="hero-overlay"></div>
 
       <div class="hero-kicker">
-        <span data-lang="ja">廣島驛構内厨房 謹製 ── 一期一会の一折</span>
-        <span data-lang="en">GRILLED IN HIROSHIMA STATION — SINCE 1901</span>
+        <span data-lang="ja">いま折箱を手にしたあなたへ ── 明治三十四年創業・広島駅構内厨房の手焼き</span>
+        <span data-lang="en">FOR TRAVELERS HOLDING THIS BOX — GRILLED INSIDE HIROSHIMA STATION SINCE 1901</span>
       </div>
 
       <div class="hero-stage">
         <div class="v-rl hero-ruby-tag">広島名物 ［ かつあなごめし ］</div>
 
-        <!-- Genuine Vector Calligraphy & Circular Anago Brush from 活あなごめし_1丁.ai -->
         <div class="hero-calligraphy-wrap">
           <img src="./assets/lid_calligraphy_light.png" alt="広島名物 活（かつ）あなごめし あじろや謹製">
         </div>
@@ -1054,18 +1088,19 @@
       </div>
 
       <div class="hero-bottom">
-        <button class="sound-invite-btn" id="hero-sound-btn" onclick="toggleGlobalSound()">
+        <button class="sound-invite-btn" id="hero-sound-btn" onclick="playBrandCMWithSound()">
           <span class="eq-bars"><i></i><i></i><i></i><i></i></span>
-          <span id="hero-sound-text">焼きの音と香ばしさを聴く（音声ON）</span>
+          <span id="hero-sound-text">十五秒で「二度焼き」の音と炎を聴く</span>
         </button>
 
-        <p class="hero-thank" data-lang="ja">
-          本日は「活（かつ）あなごめし」をお買い求めいただき、誠にありがとうございます。<br>
-          お手元の一折に宿る二度焼きの手仕事と、百二十五年の物語をご案内いたします。
+        <!-- Scene-first 3-line lead (No greeting/preview filler) -->
+        <p class="hero-scene-lead" data-lang="ja">
+          金のゴム紐を外し、八角の折箱を開けた瞬間に立ちのぼる焼き穴子と木の香り。<br>
+          素焼きと秘伝ダレを重ねたその一折は、駅のすぐ奥の厨房から届いた出来立てです。
         </p>
-        <p class="hero-thank" data-lang="en">
-          Thank you sincerely for choosing "Katsu-Anagomeshi" today.<br>
-          Explore the double-roasting craft and the 125-year story behind the box in your hands.
+        <p class="hero-scene-lead" data-lang="en">
+          Untie the gold cord and lift the octagonal pinewood lid to release the aroma of roasted conger eel.<br>
+          Double-grilled in our kitchen right inside Hiroshima Station, this box is made solely for your journey today.
         </p>
         <div class="scroll-cue"></div>
       </div>
@@ -1077,88 +1112,101 @@
         <span class="sec-kicker">PROLOGUE</span>
         <h2 class="sec-title">
           <span data-lang="ja">通販では届かない、<br>駅の厨房から届く熱と香り。</span>
-          <span data-lang="en">Never Sold Online —<br>Crafted Fresh Inside Hiroshima Station.</span>
+          <span data-lang="en">Never Shipped Online —<br>Directly From Our Station Kitchen.</span>
         </h2>
         <div class="gold-rule"></div>
 
         <div class="prose-center" data-lang="ja">
-          <p>私どもの「活（かつ）あなごめし」は、インターネット通販ではお求めいただけません。その理由は、広島駅のすぐ奥にある厨房で職人が穴子を焼き上げ、一折ずつ手作業で仕立てたものを、駅の売店へそのままお届けしているからです。</p>
-          <p>掛け紙を解き、八角の折箱を開けた瞬間に立ちのぼる焼き穴子の香ばしい薫りと、天然の経木（きょうぎ）が放つ清々しい木の香り。それは、広島駅に降り立った方、そして広島駅から旅立つ方だけが手にすることのできる、一期一会の味わいです。</p>
+          <p>この「活（かつ）あなごめし」は、インターネット通販では販売していません。広島駅のすぐ奥にある厨房で職人が穴子を焼き上げ、一折ずつ手で切り分けて、駅の売店へそのまま運んでいるからです。</p>
+          <p>蓋を開けたときに広がる香ばしいタレの薫りと、天然の経木（きょうぎ）が放つ清々しい木の香り。広島駅に降り立った方、そして広島駅から旅立つ方だけが味わえる一期一会の一折です。</p>
         </div>
         <div class="prose-center" data-lang="en">
-          <p>Our "Katsu-Anagomeshi" is unavailable via mail order. Right behind the concourse of Hiroshima Station, our chefs double-grill the conger eel and pack each octagonal pinewood box by hand for immediate delivery to our station shops.</p>
-          <p>When you untie the cord and lift the lid, the smoky aroma of caramelized tare sauce and natural wood welcomes you to a culinary moment found nowhere else.</p>
+          <p>We never sell "Katsu-Anagomeshi" via mail order. Right behind the concourse of Hiroshima Station, our chefs roast each fillet over glowing heat, slice it by hand, and deliver the boxes straight to our station counters.</p>
+          <p>The savory glaze and fresh pinewood scent belong exclusively to travelers passing through Hiroshima Station.</p>
         </div>
 
         <div class="prologue-showcase">
           <div class="media-frame">
             <img src="./assets/product_hero_dark.jpg" alt="広島名物 活あなごめし 掛け紙と折箱">
-            <div class="media-caption">掛け紙に描かれた躍動する穴子の墨絵と、八角経木折箱に敷き詰められた二度焼き穴子</div>
+            <div class="media-caption">躍動する穴子の墨絵を配した掛け紙と、八角の経木折箱に隙間なく重ねた焼き穴子</div>
           </div>
           <div class="media-frame">
             <video src="./assets/bento_reveal.mp4" autoplay muted loop playsinline preload="metadata"></video>
-            <div class="media-caption">広島駅構内厨房にて仕立てた出来立ての一折</div>
+            <div class="media-caption">広島駅構内厨房にて仕立てた直後の一折</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 03: LIVE GRILLING VIDEO WITH SOUND + 4 CRAFTS -->
+    <!-- SECTION 03: 15s BRAND CM THEATER & 4 PILLARS OF CRAFT -->
     <section class="sec bg-obsidian" id="roast-live">
       <div class="inner">
         <div class="reveal">
-          <span class="sec-kicker">LIVE KITCHEN ARCHIVE — WITH SOUND</span>
-          <h2 class="sec-title">音と炎で味わう、「二度焼き」の現場</h2>
+          <span class="sec-kicker">15-SECOND BRAND FILM — SOUND &amp; FLAME</span>
+          <h2 class="sec-title">音と炎で紐解く、「二度焼き」の十五秒</h2>
           <div class="gold-rule"></div>
           <p class="prose-center">
-            煮穴子ではなく、あえて手間のかかる「焼き」を極めること。一度目の素焼きで旨みを凝縮させ、二度目の秘伝ダレ焼きで香ばしい焦げ目と照りを纏わせる、広島駅厨房の実際の焼き場映像をご覧ください。
+            煮穴子ではなく、あえて手間の掛かる「焼き」を重ねる理由があります。一度目の素焼きで身の旨みを締め、二度目の秘伝ダレ焼きで焦げ目と照りを纏わせる、広島駅厨房の実写映像をお聴きください。
           </p>
 
-          <div class="roast-cinema-panel">
-            <div class="roast-cinema-grid">
-              <div class="cinema-card">
-                <video id="vid-suyaki" src="./assets/step1_suyaki.mp4" autoplay muted loop playsinline preload="metadata"></video>
-                <div class="cinema-bar">
-                  <div>
-                    <strong>一度目｜素焼き（白焼き）</strong>
-                    <span>余分な脂を落とし、身の旨みを焼き締める</span>
-                  </div>
-                  <button class="clip-audio-btn" id="btn-vid-suyaki" onclick="toggleClipAudio('vid-suyaki', 'btn-vid-suyaki')">🔊 音を聴く</button>
-                </div>
+          <!-- Main 15.0s Brand CM (3s Hook + 5s Roast/Pump + 4s Reveal + 3s Stationary Rule) -->
+          <div class="cm-theater">
+            <div class="cm-video-box">
+              <video id="vid-cm15" src="./assets/brand_cm_15s.mp4" poster="./assets/grill_closeup.jpg" playsinline preload="metadata" controls></video>
+            </div>
+            <div class="cm-control-bar">
+              <div class="cm-meta">
+                <strong>廣島驛構内厨房 謹製「活（かつ）あなごめし」十五秒映像（音声・和音BGM付）</strong>
+                <span>0:00 素焼き ── 0:03 秘伝ダレ二度焼き ── 0:08 折箱仕立て ── 0:12 静止題字</span>
               </div>
+              <button class="clip-audio-btn" id="btn-vid-cm15" onclick="playCMFromStart()">🔊 音声付きで最初から再生（15秒）</button>
+            </div>
+          </div>
 
-              <div class="cinema-card">
-                <video id="vid-tare" src="./assets/hero_grill_sizzle.mp4" autoplay muted loop playsinline preload="metadata"></video>
-                <div class="cinema-bar">
-                  <div>
-                    <strong>二度目｜秘伝ダレ焼き</strong>
-                    <span>自家製ダレが赤熱の火床で焦げ、薫り立つ</span>
-                  </div>
-                  <button class="clip-audio-btn" id="btn-vid-tare" onclick="toggleClipAudio('vid-tare', 'btn-vid-tare')">🔊 音を聴く</button>
+          <!-- Individual Stage Comparison Clips -->
+          <div class="roast-cinema-grid">
+            <div class="cinema-card">
+              <video id="vid-suyaki" src="./assets/step1_suyaki.mp4" autoplay muted loop playsinline preload="metadata"></video>
+              <div class="cinema-bar">
+                <div>
+                  <strong>一度目｜素焼き（白焼き）</strong>
+                  <span>余分な脂を落とし、身の輪郭を焼き締める工程</span>
                 </div>
+                <button class="clip-audio-btn" id="btn-vid-suyaki" onclick="toggleClipAudio('vid-suyaki', 'btn-vid-suyaki')">🔊 焼き音を聴く</button>
+              </div>
+            </div>
+
+            <div class="cinema-card">
+              <video id="vid-tare" src="./assets/hero_grill_sizzle.mp4" autoplay muted loop playsinline preload="metadata"></video>
+              <div class="cinema-bar">
+                <div>
+                  <strong>二度目｜秘伝ダレ焼き</strong>
+                  <span>自家製ダレが赤熱の火床で焦げ、気泡が弾ける工程</span>
+                </div>
+                <button class="clip-audio-btn" id="btn-vid-tare" onclick="toggleClipAudio('vid-tare', 'btn-vid-tare')">🔊 焼き音を聴く</button>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- 4 Craft Steps -->
-        <div id="craft" style="padding-top: 24px;">
+        <!-- 4 Craft Pillars (3000K Color-Unified Photos & Fact-Based Copy) -->
+        <div id="craft" style="padding-top: 20px;">
           <div class="reveal">
             <span class="sec-kicker">CHAPTER I — FOUR PILLARS OF CRAFT</span>
-            <h2 class="sec-title">職人の四つの手仕事</h2>
+            <h2 class="sec-title">一折を支える、四つの手仕事</h2>
             <div class="gold-rule"></div>
           </div>
 
           <div class="craft-row reveal">
             <div class="craft-photo">
-              <img src="./assets/craft_fillets.jpg" alt="厳選した活〆穴子の焼き上がり">
+              <img src="./assets/craft_fillets.jpg" alt="活〆穴子の焼き上がり">
             </div>
             <div>
               <div class="craft-header">
                 <div class="craft-vertical-num">一、活〆</div>
-                <h3 class="craft-h3">鮮度と身の締まりを見極める、<br>「活（かつ）」の誇り。</h3>
+                <h3 class="craft-h3">直火の焼きに耐えうる、<br>活〆（かつじめ）穴子の身の締まり。</h3>
               </div>
-              <p class="craft-p">「活（かつ）あなごめし」の名は、鮮度の良い活〆の穴子を用いることに由来します。煮るのではなく直火で焼き上げるからこそ誤魔化しのきかない、身の厚みと清らかな旨みを厳選しています。</p>
+              <p class="craft-p">「活（かつ）あなごめし」の名は、鮮度を保った活〆の穴子を用いることに由来します。煮るのではなく直火で焼き上げるため、火を通しても身が縮まず、弾力と澄んだ脂が残る個体だけを見極めて仕入れています。</p>
             </div>
           </div>
 
@@ -1171,7 +1219,7 @@
                 <div class="craft-vertical-num">二、二度焼</div>
                 <h3 class="craft-h3">素焼きで旨みを閉じ込め、<br>秘伝ダレで香ばしく薫らせる。</h3>
               </div>
-              <p class="craft-p">まずはタレを付けずにじっくりと素焼きにし、穴子本来の輪郭を際立たせます。続いて自家製の秘伝ダレをくぐらせて丁寧に二度焼きすることで、皮目は香ばしく、身はふっくらとした黄金色の焼き上がりを生み出します。</p>
+              <p class="craft-p">最初はタレを付けずに素焼きにし、皮目の臭みと余分な脂を落とします。続いて自家製の甘辛ダレをくぐらせて二度目の火を入れることで、表面は香ばしく、中はふっくらとした二層の食感に焼き上げます。</p>
             </div>
           </div>
 
@@ -1184,7 +1232,7 @@
                 <div class="craft-vertical-num">三、出汁飯</div>
                 <h3 class="craft-h3">冷めても風味がふわりと広がる、<br>あなご出汁炊きご飯。</h3>
               </div>
-              <p class="craft-p">香ばしい焼き穴子を受け止めるのは、あなごのだし汁で炊き上げた特製のご飯です。新幹線の車内など、旅路の途中で召し上がる駅弁だからこそ、冷めても一粒一粒から穴子の深い旨みが広がる炊き加減を追求しています。</p>
+              <p class="craft-p">焼き穴子の下に敷き詰めているのは、あなごのだし汁で炊き上げたご飯です。新幹線の座席など、購入から少し時間が経って召し上がる場面を見据え、冷めても一粒ずつから穴子の旨みが立つ水加減で炊いています。</p>
             </div>
           </div>
 
@@ -1195,20 +1243,20 @@
             <div>
               <div class="craft-header">
                 <div class="craft-vertical-num">四、経木折</div>
-                <h3 class="craft-h3">駅の厨房で一尾ずつ包丁を入れ、<br>八角の経木折箱へ仕立てる。</h3>
+                <h3 class="craft-h3">駅の厨房で一尾ずつ包丁を入れ、<br>八角の経木折箱へ重ねる。</h3>
               </div>
-              <p class="craft-p">焼き上がった長尺の穴子を、広島駅構内の厨房で職人が一切れずつ包丁で切り分け、八角の経木（木折）へ手作業で盛り付けます。天然の経木がご飯の余分な水分を適度に整え、最後の一口まで理想の食感を保ちます。</p>
+              <p class="craft-p">焼き上がった長尺の穴子を、広島駅構内の厨房で職人が八切れに手切りし、八角の経木（木折）へ隙間なく並べます。天然の経木がご飯の蒸気をほどよく吸い取り、最後の一口まで粒立ちを保ちます。</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 04: DARK-LACQUER OSHINAGAKI & TASTING GUIDE -->
+    <!-- SECTION 04: DARK-LACQUER OSHINAGAKI & 3-STEP TASTING -->
     <section class="sec bg-lacquer" id="oshinagaki">
       <div class="inner reveal">
         <span class="sec-kicker">OSHINAGAKI &amp; TASTING RITUAL</span>
-        <h2 class="sec-title">お品書きと、通な召し上がり方</h2>
+        <h2 class="sec-title">お品書きと、三段階の召し上がり方</h2>
         <div class="gold-rule"></div>
 
         <div class="oshinagaki-grid">
@@ -1216,33 +1264,34 @@
             <div class="box-stage-inner">
               <img src="./assets/oshinagaki_open_box.jpg" alt="活あなごめし お品書きマップ">
               <button class="map-pin active" style="top: 40%; left: 52%;" onclick="selectOshi(0)" aria-label="一、二度焼き活あなご">一</button>
-              <button class="map-pin" style="top: 56%; left: 82%;" onclick="selectOshi(1)" aria-label="二、あなご出汁炊きご飯">二</button>
+              <button class="map-pin" style="top: 63%; left: 83%;" onclick="selectOshi(1)" aria-label="二、あなご出汁炊きご飯">二</button>
               <button class="map-pin" style="top: 68%; left: 21%;" onclick="selectOshi(2)" aria-label="三、別添・秘伝の追いダレ">三</button>
               <button class="map-pin" style="top: 74%; left: 68%;" onclick="selectOshi(3)" aria-label="四、奈良漬">四</button>
               <button class="map-pin" style="top: 71%; left: 42%;" onclick="selectOshi(4)" aria-label="五、生姜甘酢漬">五</button>
             </div>
           </div>
 
-          <div class="oshinagaki-cards" id="oshi-list">
+          <div class="oshinagaki-cards">
             <div class="oshi-card active" onclick="selectOshi(0)">
               <h4><span class="oshi-badge">一</span> 二度焼き活（かつ）あなご</h4>
-              <p>素焼きと自家製ダレ焼きを重ねた主役の焼き穴子です。噛むほどに香ばしい焼き目の風味と、活〆穴子ならではの締まりのある旨みが広がります。</p>
+              <p>素焼きと自家製ダレ焼きを重ねた焼き穴子です。噛むほどに香ばしい皮目の風味と、締まりのある白身の旨みが広がります。</p>
+              <p class="adjacent-note">※一尾ずつ調理・目視確認を行っておりますが、性質上まれに小骨が残る場合がございます。お召し上がりの際はご注意ください。</p>
             </div>
             <div class="oshi-card" onclick="selectOshi(1)">
               <h4><span class="oshi-badge">二</span> あなご出汁炊きご飯</h4>
-              <p>あなごのだし汁を贅沢に用いて炊き上げた味わいご飯です。焼き穴子の香ばしさと一体になるよう上品に仕立てています。</p>
+              <p>あなごのだし汁を用いてふっくらと炊き上げたご飯です。焼き穴子の香ばしさを下から支えるよう、塩味と香りを抑えめに整えています。</p>
             </div>
             <div class="oshi-card" onclick="selectOshi(2)">
               <h4><span class="oshi-badge">三</span> 別添・秘伝の追いダレ</h4>
-              <p>甘辛くコク深い自家製の特製ダレを小瓶に詰めています。お好みに合わせて回しかけることで、香りと照りが一段と引き立ちます。</p>
+              <p>甘辛くコクのある自家製ダレを小瓶に添えています。途中で回しかけることで、タレの艶と香りの変化を愉しめます。</p>
             </div>
             <div class="oshi-card" onclick="selectOshi(3)">
               <h4><span class="oshi-badge">四</span> 奈良漬</h4>
-              <p>芳醇な酒粕の香りと小気味よい歯ごたえが、香ばしい焼き穴子の旨みを引き立てる伝統の箸休めです。</p>
+              <p>熟成した酒粕の芳醇な香りと歯ごたえが、香ばしい穴子の脂を引き立てる昔ながらの箸休めです。</p>
             </div>
             <div class="oshi-card" onclick="selectOshi(4)">
               <h4><span class="oshi-badge">五</span> 生姜甘酢漬（ガリ）</h4>
-              <p>ほのかな甘みと爽やかな酸味が口の中をさっぱりと整え、次の一口をまた新鮮な驚きへと導きます。</p>
+              <p>ほのかな甘みと酸味が口の中をさっぱりと整え、次の一口をまた新鮮な風味へと導きます。</p>
             </div>
           </div>
         </div>
@@ -1252,18 +1301,18 @@
           <div class="tasting-cols">
             <div class="tasting-step">
               <span>其の一</span>
-              <h5>まずはそのまま一口</h5>
-              <p>別添のタレをかける前に、まずはそのままお召し上がりください。二度焼きならではの香ばしい焼き目と、出汁ご飯の繊細な甘みが際立ちます。</p>
+              <h5>最初はタレをかけずに一口</h5>
+              <p>小瓶のタレをかける前に、まずはそのままお召し上がりください。素焼きと二度焼きならではの香ばしい焼き目と、出汁ご飯の自然な甘みが際立ちます。</p>
             </div>
             <div class="tasting-step">
               <span>其の二</span>
-              <h5>中盤から「追いダレ」を</h5>
-              <p>半分ほど進んだところで、小瓶の秘伝ダレをひと回し添えてみてください。濃厚なコクが重なり、味わいがさらに深まります。</p>
+              <h5>中盤から「追いダレ」をひと回し</h5>
+              <p>半分ほど進んだところで、小瓶の秘伝ダレを穴子とご飯へ回しかけてみてください。深いコクが重なり、後半の味わいが一変します。</p>
             </div>
             <div class="tasting-step">
               <span>其の三</span>
-              <h5>奈良漬と生姜で整える</h5>
-              <p>合間に奈良漬の芳醇な歯ごたえと甘酢生姜の清涼感を挟むことで、最後の一粒まで心地よい余韻をご堪能いただけます。</p>
+              <h5>奈良漬と生姜で余韻を整える</h5>
+              <p>合間に奈良漬の歯ごたえと甘酢生姜の清涼感を挟むことで、最後の一粒まで飽きることなく堪能できます。</p>
             </div>
           </div>
         </div>
@@ -1274,12 +1323,12 @@
     <section class="sec bg-sumi" id="culture">
       <div class="inner reveal">
         <span class="sec-kicker">CHAPTER II — SETOUCHI HERITAGE &amp; EVOLUTION</span>
-        <h2 class="sec-title">穏やかな瀬戸内が育んだ、<br>広島の「あなご文化」を次代へ。</h2>
+        <h2 class="sec-title">瀬戸内の海と先達が育んだ、<br>広島の「あなご文化」を次代へ。</h2>
         <div class="gold-rule"></div>
         <div class="prose-center">
-          <p>牡蠣筏（かきいかだ）が静かに浮かぶ瀬戸内海は、古くから良質な穴子の恵みに抱かれ、広島を訪れる旅人や地元の人々にとって「あなごめし」は特別な日のご馳走として愛されてきました。</p>
-          <p>広島駅弁当があなごの駅弁を手掛け始めたのは、山陽新幹線が広島へ乗り入れた1970年代のことです。以来およそ半世紀にわたり、ふっくらと煮上げた「夫婦あなごめし」や「炙り煮あなごめし」、そして焼きの香ばしさを極めたこの「活（かつ）あなごめし」へと、技の系譜を広げてまいりました。</p>
-          <p>伝統とは、過去の形をただ繰り返すことではありません。時代ごとの環境やお客様の味覚と真摯に向き合い、焼き加減ひとつ、出汁の引き方ひとつを日々見直し、昨日よりも美味しい一折へと磨き続けること。私たちは広島の誇りである穴子文化を継承し、さらに豊かに繁栄させてまいります。</p>
+          <p>牡蠣筏（かきいかだ）が静かに浮かぶ瀬戸内海は、古くから豊かな漁場として知られ、漁師や料理人の手によって「あなごめし」の食文化が育まれてきました。広島を訪れる旅人や地域の方々にとって、穴子はハレの日の記憶と結びついた特別な味覚です。</p>
+          <p>広島駅弁当があなごの駅弁を手掛け始めたのは、山陽新幹線が広島へ乗り入れた1970年代のことです。以来およそ半世紀にわたり、柔らかく煮上げた「夫婦あなごめし」や「炙り煮あなごめし」、そして焼きの香ばしさを追求したこの「活（かつ）あなごめし」へと技を広げてまいりました。</p>
+          <p>伝統とは、過去の形をただ保存することではありません。海の環境やお客様の暮らしと向き合いながら、火入れの温度や出汁の引き方を日々見直し、さらなる工夫を重ねること。先達から受け継いだ広島の穴子文化を、次の世代へより豊かな形で手渡してまいります。</p>
         </div>
       </div>
     </section>
@@ -1295,31 +1344,31 @@
           <div class="tl-node reveal">
             <span class="tl-year">1901年（明治34年）4月1日</span>
             <div class="tl-head">山陽鉄道の承認を得て、広島駅にて「中島改良軒」創業</div>
-            <p class="tl-body">当時19歳で蒸気機関車運転士だった初代・中島卯吉が、明治天皇乗車のお召し列車を定刻・定位置にピタリと停車させた功績を認められ、広島駅構内での営業権を授かりました。</p>
+            <p class="tl-body">当時19歳で蒸気機関車運転士だった初代・中島卯吉が、明治天皇乗車のお召し列車を定刻・定位置にピタリと停車させた功績を認められ、広島駅構内での営業を許されました。</p>
           </div>
 
           <div class="tl-node reveal">
             <span class="tl-year">1943年（昭和18年）3月1日</span>
             <div class="tl-head">5社の暖簾をひとつに結び、「広島駅弁当株式会社」設立</div>
-            <p class="tl-body">広島駅構内の営業者3社（中島改良軒・羽田別荘弁当部・吉本屋）と海田市駅2社（山岡甲了軒・大田山陽軒）が合併し、広島の鉄道食文化を守る礎を築きました。</p>
+            <p class="tl-body">広島駅構内の営業者3社（中島改良軒・羽田別荘弁当部・吉本屋）と海田市駅2社（山岡甲了軒・大田山陽軒）が統合し、地域の鉄道食文化を守る礎を築きました。</p>
           </div>
 
           <div class="tl-node reveal">
             <span class="tl-year">1945年（昭和20年）8月〜10月</span>
             <div class="tl-head">焦土からの再起 ── 原爆投下後の広島市「建設許可第一号」</div>
-            <p class="tl-body">8月6日の原爆投下により社屋・工場をすべて焼失しながらも、「食で広島の復興を支える」という強い使命感のもと、同年10月12日に建設許可第一号を取得し再建を果たしました。</p>
+            <p class="tl-body">8月6日の原爆投下により社屋・工場をすべて焼失しながらも、「食で広島の復興を支える」という使命感のもと、同年10月12日に建設許可第一号を取得し再建へ踏み出しました。</p>
           </div>
 
           <div class="tl-node reveal">
             <span class="tl-year">1975年（昭和50年）〜</span>
             <div class="tl-head">山陽新幹線の広島駅乗り入れと、「あなご駅弁」の誕生</div>
-            <p class="tl-body">新幹線時代の幕開けとともに瀬戸内の味覚を全国へ届けるあなごの駅弁が誕生し、半世紀にわたり広島駅を代表する名物へと育ちました。</p>
+            <p class="tl-body">新幹線時代の幕開けとともに瀬戸内の味覚を届けるあなごの駅弁が誕生し、半世紀にわたり広島駅を行き交う旅人に親しまれる看板駅弁へと育ちました。</p>
           </div>
 
           <div class="tl-node reveal">
             <span class="tl-year">2026年（令和8年）</span>
             <div class="tl-head">創業百二十五周年。新時代の広島駅でも変わらぬ手仕事を</div>
-            <p class="tl-body">新しく生まれ変わった広島駅においても、構内厨房で焼き上げる熱と香りを守り抜き、次の百年へと旅の記憶を紡いでいます。</p>
+            <p class="tl-body">新しく生まれ変わった広島駅においても、構内厨房で焼き上げる熱と香りを守り抜き、地域と旅人を結ぶ一折を仕立て続けています。</p>
           </div>
         </div>
       </div>
@@ -1334,9 +1383,9 @@
 
         <div class="philo-box">
           <div class="prose-center" style="margin-bottom:0;">
-            <p>いつでも、どこでも、同じものが便利に手に入る時代になりました。それが現代の優れた「文明」であるとするならば、駅弁はその土地の歴史や風土、そして作り手の体温を伝える「文化」であると、私たちは考えています。</p>
-            <p>車窓を流れる景色とともに折箱を開き、「広島に来てよかった」「またこの街を訪れたい」と感じていただくこと。その記憶に残る一折をお届けするため、私たちは三つの「わ」──和食と鉄道食文化を継ぐ「和」、地域の暮らしを支える「輪」、地元生産者とともに歩む「環」──を胸に刻んでいます。</p>
-            <p>百二十五年の歴史に甘んじることなく、伝統にさらなる工夫と革新を重ねながら、広島を訪れる皆様と地域の皆様に真っ先に思い出していただける味わいを追求してまいります。</p>
+            <p>いつでも、どこでも、同じものが手早く買える時代になりました。その利便性が現代を支える「文明」であるとするならば、駅弁はその土地の歴史や風土、そして作り手の体温を伝える「文化」であると、私たちは考えています。</p>
+            <p>車窓を流れる景色とともに折箱を開き、「広島に来てよかった」「またこの街を訪れたい」と感じていただくこと。その一折を届けるため、私たちは三つの「わ」──和食と鉄道食文化を継ぐ「和」、地域の暮らしを支える「輪」、生産者とともに歩む「環」──を日々の判断の軸に据えています。</p>
+            <p>百二十五年の歩みに甘んじることなく、残すべき調理の手間を守り抜き、100年先も広島で真っ先に思い出していただける食の担い手を目指してまいります。</p>
           </div>
           <div class="philo-sign">
             広島駅弁当株式会社　代表取締役　中島 悦嗣
@@ -1345,7 +1394,7 @@
       </div>
     </section>
 
-    <!-- SECTION 08: EPILOGUE (NEXT JOURNEY) -->
+    <!-- SECTION 08: EPILOGUE & SINGLE FOCUSED CTA -->
     <section class="sec bg-sumi">
       <div class="inner reveal">
         <span class="sec-kicker">EPILOGUE — NEXT JOURNEY AT HIROSHIMA STATION</span>
@@ -1361,7 +1410,7 @@
               <div>
                 <span class="epi-tag">広島駅構内売店 限定醸造</span>
                 <h4>活（かつ）あなごめし専用クラフトビール</h4>
-                <p>二度焼き穴子の香ばしさと秘伝ダレのコクに寄り添う一杯を求め、当社の料理人と地元ブルワリー（HIROSHIMA PEACE BEER）が共同開発した「和山椒香るベルジャンホワイト（Alc.4.5%）」をご用意しております。次回の車内での晩酌にぜひお試しください。</p>
+                <p>二度焼き穴子の香ばしさと甘辛ダレの余韻に寄り添う一杯を求め、当社の料理人と広島のブルワリー（HIROSHIMA PEACE BEER）が試飲を重ねて醸造した「和山椒香るベルジャンホワイト（アルコール分4.5%・350ml）」です。次回の車内での晩酌にお試しください。</p>
               </div>
               <div class="epi-legal">※20歳未満の方の飲酒は法律で禁じられています。妊娠中や授乳期の飲酒はお控えください。</div>
             </div>
@@ -1375,26 +1424,28 @@
               <div>
                 <span class="epi-tag">「焼」と「煮」の二つの系譜</span>
                 <h4>夫婦あなごめし・炙り煮あなごめし</h4>
-                <p>香ばしい二度焼きの「活（かつ）あなごめし」に対し、穴子をじっくり柔らかく炊き上げた不動の定番「夫婦あなごめし」や、煮穴子を香ばしく炙った「炙り煮あなごめし」も展開しております。食べ比べやご家族へのお土産にもお愉しみいただけます。</p>
+                <p>直火で二度焼きする「活（かつ）あなごめし」に対し、穴子を柔らかく炊き上げた定番の「夫婦あなごめし」や、煮穴子の表面を香ばしく炙った「炙り煮あなごめし」もご用意しております。食感の違いを食べ比べるお土産としても選ばれています。</p>
               </div>
-              <div class="epi-legal">広島駅構内の各売店にてお取り扱いしております。</div>
+              <div class="epi-legal">広島駅構内の直営売店にて毎日お取り扱いしております。</div>
             </div>
           </div>
         </div>
 
-        <div style="text-align:center;">
-          <a href="https://ekibento.co.jp/shop/" target="_blank" rel="noopener" class="cta-outline">広島駅構内 お取り扱い売店のご案内</a>
+        <!-- Single Focused CTA with Top & Bottom Microcopy -->
+        <div class="single-cta-wrap">
+          <div class="microcopy-top">次回の乗車前、発車3分前でも立ち寄れる新幹線改札内・駅ビルの売店をご案内します</div>
+          <a href="https://ekibento.co.jp/shop/" target="_blank" rel="noopener" class="cta-outline">広島駅構内の売店マップを見る（所要30秒）</a>
+          <div class="microcopy-bottom">※「活（かつ）あなごめし」は通販を行っておらず、広島駅構内売店のみでのお渡しとなります。</div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 09: FOOTER & COMPLIANCE -->
+    <!-- SECTION 09: FOOTER & TRANSLATED COMPLIANCE -->
     <footer class="site-footer">
       <div class="compliance-box">
-        <strong style="color:var(--ivory);">【お召し上がりに際してのご案内・品質方針】</strong><br>
-        ・厳選した穴子を使用し丁寧に調理しておりますが、まれに小骨が残っている場合がございます。お召し上がりの際は十分ご注意ください。<br>
+        <strong style="color:var(--ivory);">【お召し上がりに際してのご案内・食品安全管理体制】</strong><br>
         ・特定原材料等のアレルギー表示、栄養成分、および消費期限につきましては、お手元の折箱に貼付しております表示ラベルをご確認ください。<br>
-        ・当社は食品安全マネジメント規格「JFS-B規格」の適合証明を取得し、「季節の味に心をこめて、安全・安心をお届けします」の方針のもと徹底した衛生管理を行っております。
+        ・当社は第三者機関による食品安全マネジメント規格（JFS-B規格）の適合証明を取得し、毎日の温度管理・衛生検査を徹底した環境で調理しております。
       </div>
 
       <div class="footer-sig">
@@ -1417,9 +1468,9 @@
   <section id="card-showcase">
     <div class="inner" style="text-align:center;">
       <span class="sec-kicker">INSERT CARD SPECIFICATION — 55mm × 91mm</span>
-      <h2 class="sec-title" style="margin-bottom:12px;">名刺サイズQRコード付きカード（裏表）実動モックアップ</h2>
+      <h2 class="sec-title" style="margin-bottom:12px;">名刺サイズQRコード付きカード（裏表）実動設計図</h2>
       <p style="color:var(--muted); font-size:14px; max-width:640px; margin:0 auto;">
-        蓋（`活あなごめし_1丁.ai`）の筆文字・円相あなご墨絵・朱印を抽出し、黒基調で統一した縦使いカードです。右側のQRコードは実際にスマートフォンで読み取って本LPを開けます。
+        蓋（`活あなごめし_1丁.ai`）の筆文字・円相あなご墨絵・朱印を抽出し、漆黒で統一した縦使いの添え状カードです。右側のQRコードはスマートフォンで実際に読み取って本LPを開けます。
       </p>
 
       <div class="card-pair">
@@ -1452,17 +1503,17 @@
           <div style="margin-bottom:12px; font-size:12.5px; color:var(--gold); letter-spacing:0.14em;">【ウラ面】生成り和紙 × 実動QRコード（スマホ読取可）</div>
           <div class="print-card back">
             <div style="margin-top:4px;">
-              <div style="font-size:10px; color:#6b563b; margin-bottom:8px;">本日はお買い求めいただき誠にありがとうございます</div>
+              <div style="font-size:10px; color:#6b563b; margin-bottom:8px;">お買い求めいただき誠にありがとうございます</div>
               <div style="font-size:13.5px; font-weight:700; line-height:1.65; color:#151412;">
-                一口目の前に、あるいは旅の余韻に。<br>百二十五年の物語と、<br>「二度焼き」の音と技を紐解く。
+                一口目の前に、あるいは旅の余韻に。<br>十五秒の焼き音と、<br>百二十五年の手仕事を紐解く。
               </div>
             </div>
 
             <div>
               <div id="real-qrcode" title="スマートフォンで読み取ると本LPが開きます"></div>
-              <div style="font-size:10.5px; font-weight:700; color:var(--shu); margin-top:8px;">▲ 焼きの音と職人の物語はこちら</div>
+              <div style="font-size:10.5px; font-weight:700; color:var(--shu); margin-top:8px;">▲ 十五秒の焼き音と物語を聴く</div>
               <div style="font-size:8.5px; color:#4a463f; line-height:1.4; margin-top:4px; font-family:Georgia,serif;">
-                Scan to experience the sound, craft &amp; 125-year<br>story of "Katsu-Anagomeshi" (Grilled Conger Eel).
+                Scan to experience the 15s roasting film &amp; 125-year<br>craft of "Katsu-Anagomeshi" (Grilled Conger Eel).
               </div>
             </div>
 
@@ -1481,14 +1532,13 @@
   </section>
 
   <script>
-    // 1. Opening Curtain Dismissal
+    // 1. Opening Curtain Dismissal & Real QR Generation
     window.addEventListener('load', () => {
       setTimeout(() => {
         const c = document.getElementById('curtain');
         if (c) c.classList.add('hidden');
-      }, 950);
+      }, 900);
 
-      // Generate real scannable QR code pointing to live URL
       const qrContainer = document.getElementById('real-qrcode');
       if (qrContainer && window.QRCode) {
         const targetUrl = window.location.href.startsWith('http')
@@ -1513,10 +1563,9 @@
         }
       });
     }, { threshold: 0.14 });
-
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    // 3. Global & Clip Sound Controller
+    // 3. Unified Sound & 15s Brand CM Controller
     let globalSoundOn = false;
     function syncSoundUI(isOn) {
       globalSoundOn = isOn;
@@ -1525,12 +1574,12 @@
       const soundLabel = document.getElementById('sound-label');
       const heroText = document.getElementById('hero-sound-text');
       if (headerBtn) headerBtn.classList.toggle('active', isOn);
-      if (soundLabel) soundLabel.textContent = isOn ? '焼きの音 ON' : '焼きの音 OFF';
-      if (heroText) heroText.textContent = isOn ? '炭火とタレの焼き音を再生中（タップで消音）' : '焼きの音と香ばしさを聴く（音声ON）';
+      if (soundLabel) soundLabel.textContent = isOn ? '焼き音 ON' : '焼き音 OFF';
+      if (heroText) heroText.textContent = isOn ? '炭火とタレの焼き音を再生中（タップで消音）' : '十五秒で「二度焼き」の音と炎を聴く';
     }
 
     function muteAllVideos() {
-      ['hero-video', 'vid-suyaki', 'vid-tare'].forEach(id => {
+      ['hero-video', 'vid-cm15', 'vid-suyaki', 'vid-tare'].forEach(id => {
         const v = document.getElementById(id);
         if (v) v.muted = true;
       });
@@ -1538,9 +1587,14 @@
         const b = document.getElementById(bid);
         if (b) {
           b.classList.remove('playing');
-          b.textContent = '🔊 音を聴く';
+          b.textContent = '🔊 焼き音を聴く';
         }
       });
+      const cmBtn = document.getElementById('btn-vid-cm15');
+      if (cmBtn) {
+        cmBtn.classList.remove('playing');
+        cmBtn.textContent = '🔊 音声付きで最初から再生（15秒）';
+      }
     }
 
     function toggleGlobalSound() {
@@ -1549,7 +1603,7 @@
         muteAllVideos();
         if (heroVid) {
           heroVid.muted = false;
-          heroVid.volume = 0.85;
+          heroVid.volume = 0.88;
           heroVid.play().catch(() => {});
         }
         syncSoundUI(true);
@@ -1559,12 +1613,43 @@
       }
     }
 
+    function playBrandCMWithSound() {
+      const target = document.getElementById('roast-live');
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => playCMFromStart(), 450);
+    }
+
+    function playCMFromStart() {
+      const cm = document.getElementById('vid-cm15');
+      const btn = document.getElementById('btn-vid-cm15');
+      if (!cm) return;
+      muteAllVideos();
+      cm.currentTime = 0;
+      cm.muted = false;
+      cm.volume = 0.95;
+      cm.play().catch(() => {});
+      if (btn) {
+        btn.classList.add('playing');
+        btn.textContent = '🔊 十五秒映像を再生中';
+      }
+      syncSoundUI(true);
+      cm.onended = () => {
+        if (btn) {
+          btn.classList.remove('playing');
+          btn.textContent = '🔊 もう一度再生する（15秒）';
+        }
+        syncSoundUI(false);
+      };
+    }
+
     function toggleClipAudio(videoId, btnId) {
       const vid = document.getElementById(videoId);
       const btn = document.getElementById(btnId);
       if (!vid || !btn) return;
       const wasMuted = vid.muted;
       muteAllVideos();
+      const cm = document.getElementById('vid-cm15');
+      if (cm && !cm.paused) cm.pause();
       if (wasMuted) {
         vid.muted = false;
         vid.volume = 0.9;
@@ -1617,29 +1702,28 @@
         h = canvas.height = window.innerHeight;
       });
 
-      const embers = Array.from({ length: 28 }, () => ({
+      const embers = Array.from({ length: 26 }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        r: Math.random() * 1.8 + 0.6,
-        vy: -(Math.random() * 0.45 + 0.18),
-        vx: (Math.random() - 0.5) * 0.28,
-        alpha: Math.random() * 0.55 + 0.15,
+        r: Math.random() * 1.7 + 0.6,
+        vy: -(Math.random() * 0.42 + 0.16),
+        vx: (Math.random() - 0.5) * 0.25,
+        alpha: Math.random() * 0.52 + 0.14,
         phase: Math.random() * Math.PI * 2
       }));
 
-      const steams = Array.from({ length: 7 }, () => ({
+      const steams = Array.from({ length: 6 }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
         r: Math.random() * 90 + 60,
-        vy: -(Math.random() * 0.22 + 0.08),
-        vx: (Math.random() - 0.5) * 0.15,
-        alpha: Math.random() * 0.032 + 0.012
+        vy: -(Math.random() * 0.20 + 0.08),
+        vx: (Math.random() - 0.5) * 0.14,
+        alpha: Math.random() * 0.030 + 0.010
       }));
 
       function render() {
         ctx.clearRect(0, 0, w, h);
 
-        // Soft rising steam wisps
         for (const s of steams) {
           s.y += s.vy;
           s.x += s.vx;
@@ -1653,11 +1737,10 @@
           ctx.fill();
         }
 
-        // Subtle drifting golden charcoal embers
         for (const p of embers) {
-          p.phase += 0.025;
+          p.phase += 0.024;
           p.y += p.vy;
-          p.x += p.vx + Math.sin(p.phase) * 0.18;
+          p.x += p.vx + Math.sin(p.phase) * 0.16;
           if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
           const flicker = p.alpha * (0.65 + 0.35 * Math.sin(p.phase * 2));
           ctx.fillStyle = `rgba(218, 165, 82, ${flicker})`;
