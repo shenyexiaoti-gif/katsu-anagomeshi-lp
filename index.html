@@ -5,9 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>広島名物 活（かつ）あなごめし ｜ 広島駅構内厨房・二度焼きの記憶 ｜ 広島駅弁当株式会社</title>
   <meta name="description" content="金の紐を解き、八角の折を開けた瞬間に立ちのぼる香ばしい焼き穴子の香り。白焼きの後に蒸しを入れ、秘伝のタレで二度焼きする広島駅弁当『活（かつ）あなごめし』の物語。">
+  <link rel="preload" as="image" href="./assets/lid_calligraphy_light.webp" type="image/webp" fetchpriority="high">
+  <link rel="preload" as="image" href="./assets/hero_poster_fast.webp" type="image/webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@300;400;600;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@300;400;600;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@300;400;600;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
   <style>
     :root {
@@ -26,7 +29,7 @@
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; background: var(--obsidian); }
+    html { background: var(--obsidian); }
     body {
       margin: 0;
       background: var(--obsidian);
@@ -38,7 +41,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Ambient Ember & Steam Motion Canvas */
+    /* Ambient Ember & Steam Motion Canvas (GPU Composited Layer) */
     #ember-canvas {
       position: fixed;
       inset: 0;
@@ -46,10 +49,11 @@
       height: 100vh;
       pointer-events: none;
       z-index: 3;
-      opacity: 0.72;
+      opacity: 0.68;
+      transform: translateZ(0);
     }
 
-    /* Opening Curtain */
+    /* Opening Curtain — Fast, Responsive Dismissal */
     .curtain {
       position: fixed;
       inset: 0;
@@ -57,7 +61,8 @@
       z-index: 999;
       display: grid;
       place-items: center;
-      transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.05s;
+      cursor: pointer;
+      transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.62s;
     }
     .curtain.hidden {
       opacity: 0;
@@ -67,7 +72,7 @@
     .curtain-inner {
       text-align: center;
       padding: 0 24px;
-      animation: curtainPulse 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: curtainPulse 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .curtain-inner span {
       display: block;
@@ -97,7 +102,7 @@
       100% { opacity: 1; }
     }
 
-    /* Sticky Minimal Header */
+    /* Sticky Minimal Header (Zero Backdrop-Blur GPU Readback Lag) */
     .site-header {
       position: fixed;
       top: 0;
@@ -108,9 +113,9 @@
       justify-content: space-between;
       align-items: center;
       padding: 12px 24px;
-      background: linear-gradient(to bottom, rgba(7,7,8,0.92) 0%, rgba(7,7,8,0.68) 100%);
-      backdrop-filter: blur(10px);
+      background: linear-gradient(to bottom, rgba(7,7,8,0.96) 0%, rgba(7,7,8,0.86) 100%);
       border-bottom: 1px solid rgba(197, 160, 89, 0.16);
+      transform: translateZ(0);
     }
     /* Delicate Gold Reading Progress Thread */
     .scroll-progress {
@@ -227,27 +232,21 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 76%;
+      height: 78%;
       z-index: 0;
       overflow: hidden;
       opacity: 0;
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.35) 22%, rgba(0,0,0,0.92) 48%, #000 100%);
-      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.35) 22%, rgba(0,0,0,0.92) 48%, #000 100%);
-      animation: flameRiseTransition 2.8s cubic-bezier(0.22, 1, 0.36, 1) 1.35s forwards;
+      animation: flameRiseTransition 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+      transform: translateZ(0);
     }
     @keyframes flameRiseTransition {
       0% {
         opacity: 0;
-        clip-path: inset(85% 0 0 0);
-        transform: translateY(28px) scale(1.08);
-      }
-      45% {
-        opacity: 0.72;
+        transform: translate3d(0, 18px, 0) scale(1.03);
       }
       100% {
         opacity: 1;
-        clip-path: inset(0% 0 0 0);
-        transform: translateY(0) scale(1.0);
+        transform: translate3d(0, 0, 0) scale(1.0);
       }
     }
     .hero-video-wrap video {
@@ -255,7 +254,6 @@
       height: 100%;
       object-fit: cover;
       object-position: center 60%;
-      filter: brightness(0.98) contrast(1.04);
     }
     .hero-overlay {
       position: absolute;
@@ -263,7 +261,7 @@
       z-index: 1;
       pointer-events: none;
       background:
-        linear-gradient(to bottom, rgba(5,5,6,0.92) 0%, rgba(5,5,6,0.58) 28%, rgba(5,5,6,0.06) 54%, rgba(5,5,6,0.10) 76%, rgba(7,7,8,0.88) 100%);
+        linear-gradient(to bottom, #050506 0%, #050506 20%, rgba(5,5,6,0.72) 34%, rgba(5,5,6,0.08) 55%, rgba(5,5,6,0.12) 76%, rgba(7,7,8,0.90) 100%);
     }
 
     /* FV Element 1: Who it's for + Element 3: Proof */
@@ -278,7 +276,7 @@
       border-bottom: 1px solid var(--gold-line);
       text-align: center;
       opacity: 0;
-      animation: fadeUp 1.0s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
+      animation: fadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
     }
 
     .hero-stage {
@@ -290,18 +288,18 @@
       justify-content: center;
       gap: clamp(18px, 4vw, 48px);
       margin: 6px 0 auto;
-      animation: logoElevate 2.2s cubic-bezier(0.22, 1, 0.36, 1) 1.55s forwards;
+      animation: logoElevate 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.75s forwards;
     }
     @keyframes logoElevate {
-      0% { transform: translateY(34px) scale(1.05); }
-      100% { transform: translateY(-10px) scale(0.88); }
+      0% { transform: translate3d(0, 24px, 0) scale(1.02); }
+      100% { transform: translate3d(0, -10px, 0) scale(0.89); }
     }
     .hero-calligraphy-wrap {
       position: relative;
       width: clamp(185px, 28vw, 275px);
       opacity: 0;
-      animation: brushReveal 1.45s cubic-bezier(0.16, 1, 0.3, 1) 0.55s forwards;
-      filter: drop-shadow(0 8px 26px rgba(0,0,0,0.96));
+      animation: brushReveal 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
+      filter: drop-shadow(0 8px 22px rgba(0,0,0,0.92));
     }
     .hero-calligraphy-wrap img {
       width: 100%;
@@ -309,8 +307,8 @@
       display: block;
     }
     @keyframes brushReveal {
-      0% { opacity: 0; clip-path: inset(0 0 100% 0); transform: scale(0.96); }
-      100% { opacity: 1; clip-path: inset(0 0 0% 0); transform: scale(1); }
+      0% { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.97); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
 
     .v-rl { writing-mode: vertical-rl; }
@@ -320,7 +318,7 @@
       letter-spacing: 0.26em;
       color: var(--gold);
       opacity: 0;
-      animation: fadeUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) 1.0s forwards;
+      animation: fadeUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
     }
     /* FV Element 2: Benefit / Unique Value */
     .hero-catch {
@@ -331,7 +329,7 @@
       height: 280px;
       text-shadow: 0 4px 20px rgba(0,0,0,0.92);
       opacity: 0;
-      animation: fadeUp 1.3s cubic-bezier(0.22, 1, 0.36, 1) 1.15s forwards;
+      animation: fadeUp 1.0s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
     }
 
     /* FV Element 4: Clear Next Action + Scene-First Lead (No greeting/preview) */
@@ -341,7 +339,7 @@
       text-align: center;
       max-width: 640px;
       opacity: 0;
-      animation: fadeUp 1.3s cubic-bezier(0.22, 1, 0.36, 1) 1.4s forwards;
+      animation: fadeUp 1.0s cubic-bezier(0.22, 1, 0.36, 1) 0.7s forwards;
     }
     .sound-invite-btn {
       background: rgba(12, 12, 14, 0.82);
@@ -371,8 +369,7 @@
       line-height: 1.95;
       margin: 0;
       text-shadow: 0 2px 14px rgba(0,0,0,0.95);
-      background: rgba(7, 7, 8, 0.48);
-      backdrop-filter: blur(4px);
+      background: rgba(7, 7, 8, 0.68);
       padding: 10px 18px;
       border-radius: 6px;
     }
@@ -403,28 +400,17 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Scroll Reveal Motion — Chic Dark-Lacquer Soft Emergence (Senior-Friendly, Zero Fast Jumps) */
+    /* Scroll Reveal Motion — 100% GPU Compositor-Only Soft Emergence (60/120fps Butter Smooth, Zero Blur Lag) */
     .reveal {
       opacity: 0;
-      filter: blur(5px);
-      transform: translateY(12px);
+      transform: translate3d(0, 14px, 0);
       transition:
-        opacity 1.45s cubic-bezier(0.16, 1, 0.3, 1),
-        filter 1.45s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 1.45s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: opacity, filter, transform;
+        opacity 1.35s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .reveal.is-visible {
       opacity: 1;
-      filter: blur(0px);
-      transform: translateY(0);
-    }
-    .reveal .sec-title {
-      letter-spacing: 0.16em;
-      transition: letter-spacing 1.6s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal.is-visible .sec-title {
-      letter-spacing: 0.10em;
+      transform: translate3d(0, 0, 0);
     }
     .gold-rule {
       height: 1px;
@@ -433,54 +419,42 @@
       background: linear-gradient(90deg, transparent, var(--gold), transparent);
       transform: scaleX(0);
       opacity: 0;
-      box-shadow: 0 0 12px rgba(197, 160, 89, 0.35);
-      transition: transform 1.45s cubic-bezier(0.16, 1, 0.3, 1) 0.2s, opacity 1.2s ease 0.2s;
+      transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.15s, opacity 1.15s ease 0.15s;
     }
     .reveal.is-visible .gold-rule {
       transform: scaleX(1);
       opacity: 1;
     }
 
-    /* Curated Motion 1: Mist-to-Light Emergence (Prologue & Workshop Photos) */
+    /* Curated Motion 1: Dark-Lacquer Soft Emergence (Prologue & Workshop Photos — Pure Opacity + Scale) */
     .curtain-reveal {
       position: relative;
       overflow: hidden;
       opacity: 0;
-      filter: blur(10px) brightness(0.38);
-      transform: scale(0.975);
+      transform: translate3d(0, 10px, 0) scale(0.98);
       transition:
-        opacity 1.6s cubic-bezier(0.16, 1, 0.3, 1),
-        filter 1.65s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 1.7s cubic-bezier(0.16, 1, 0.3, 1),
-        border-color 1.2s ease,
-        box-shadow 1.2s ease;
+        opacity 1.45s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1.5s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.9s ease;
     }
     .curtain-reveal.is-visible {
       opacity: 1;
-      filter: blur(0px) brightness(1);
-      transform: scale(1.0);
+      transform: translate3d(0, 0, 0) scale(1.0);
     }
 
-    /* Curated Motion 2: Four Pillars of Craft — Soft Emergence & Subtle Gold Sheen */
-    .craft-row {
-      transition: border-color 1.2s ease;
-    }
+    /* Curated Motion 2: Four Pillars of Craft — Pure GPU Soft Emergence & Subtle Gold Sheen */
     .craft-row .craft-photo {
       position: relative;
       opacity: 0;
-      filter: blur(9px) brightness(0.42);
-      transform: scale(0.975);
+      transform: translate3d(0, 10px, 0) scale(0.98);
       transition:
-        opacity 1.55s cubic-bezier(0.16, 1, 0.3, 1),
-        filter 1.6s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 1.65s cubic-bezier(0.16, 1, 0.3, 1),
-        border-color 1.2s ease,
-        box-shadow 1.2s ease;
+        opacity 1.45s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1.5s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.9s ease;
     }
     .craft-row.is-visible .craft-photo {
       opacity: 1;
-      filter: blur(0px) brightness(1);
-      transform: scale(1.0);
+      transform: translate3d(0, 0, 0) scale(1.0);
     }
     .craft-row .craft-photo::after {
       content: "";
@@ -488,71 +462,69 @@
       inset: 0;
       z-index: 2;
       background: linear-gradient(115deg, transparent 36%, rgba(226, 193, 124, 0.16) 50%, transparent 64%);
-      transform: translateX(-115%);
+      transform: translate3d(-115%, 0, 0);
       pointer-events: none;
     }
     .craft-row.is-visible .craft-photo::after {
-      animation: softGoldSheen 1.85s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+      animation: softGoldSheen 1.75s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
     }
     @keyframes softGoldSheen {
-      0% { transform: translateX(-115%); }
-      100% { transform: translateX(120%); }
+      0% { transform: translate3d(-115%, 0, 0); }
+      100% { transform: translate3d(120%, 0, 0); }
     }
     .craft-row .craft-vertical-num {
       opacity: 0;
-      filter: blur(4px);
+      transform: translate3d(0, -8px, 0);
       transition:
-        opacity 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.28s,
-        filter 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.28s;
+        opacity 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.22s,
+        transform 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.22s;
     }
     .craft-row.is-visible .craft-vertical-num {
       opacity: 1;
-      filter: blur(0px);
+      transform: translate3d(0, 0, 0);
     }
     .craft-row .craft-h3,
     .craft-row .craft-p {
       opacity: 0;
-      filter: blur(4px);
+      transform: translate3d(0, 10px, 0);
       transition:
-        opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.42s,
-        filter 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.42s;
+        opacity 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.36s,
+        transform 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.36s;
     }
     .craft-row.is-visible .craft-h3,
     .craft-row.is-visible .craft-p {
       opacity: 1;
-      filter: blur(0px);
+      transform: translate3d(0, 0, 0);
     }
 
-    /* Curated Motion 3: Sequential Misty Emergence (3-Step Tasting & Epilogue Cards) */
+    /* Curated Motion 3: Sequential Emergence (3-Step Tasting & Epilogue Cards) */
     .stagger-item {
       opacity: 0;
-      filter: blur(6px);
-      transform: scale(0.982);
+      transform: translate3d(0, 12px, 0) scale(0.985);
       transition:
-        opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1),
-        filter 1.4s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 1.45s cubic-bezier(0.16, 1, 0.3, 1),
-        border-color 1.2s ease,
-        box-shadow 1.2s ease;
+        opacity 1.3s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1.35s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.9s ease;
     }
     .stagger-group.is-visible .stagger-item {
       opacity: 1;
-      filter: blur(0px);
-      transform: scale(1);
+      transform: translate3d(0, 0, 0) scale(1);
     }
-    .stagger-group.is-visible .stagger-item:nth-child(1) { transition-delay: 0.10s; }
-    .stagger-group.is-visible .stagger-item:nth-child(2) { transition-delay: 0.36s; }
-    .stagger-group.is-visible .stagger-item:nth-child(3) { transition-delay: 0.62s; }
+    .stagger-group.is-visible .stagger-item:nth-child(1) { transition-delay: 0.08s; }
+    .stagger-group.is-visible .stagger-item:nth-child(2) { transition-delay: 0.30s; }
+    .stagger-group.is-visible .stagger-item:nth-child(3) { transition-delay: 0.52s; }
 
-    /* Curated Motion 4: Center-Viewport Ambient Warm-Ember Focus (Smartphone Tactile Glow) */
+    /* Curated Motion 4: Lightweight Warm Gold Border Focus (Zero Box-Shadow Repaint) */
     .focus-lit.in-focus,
-    .epi-card.in-focus {
-      border-color: rgba(226, 193, 124, 0.56);
-      box-shadow: 0 18px 50px rgba(197, 160, 89, 0.13);
-    }
+    .epi-card.in-focus,
     .craft-row.in-focus .craft-photo {
-      border-color: rgba(226, 193, 124, 0.56);
-      box-shadow: 0 18px 50px rgba(197, 160, 89, 0.14);
+      border-color: rgba(226, 193, 124, 0.62);
+    }
+
+    /* Offscreen Layout Deferral for Below-the-Fold Sections */
+    .sec-defer {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 720px;
     }
 
     /* Sections Common */
@@ -1314,7 +1286,7 @@
       height: 58%;
       background:
         linear-gradient(to bottom, #050506 0%, rgba(5,5,6,0.72) 20%, rgba(5,5,6,0.10) 52%, rgba(5,5,6,0.72) 82%, rgba(5,5,6,0.95) 100%),
-        url('./assets/hero_anago_5k.jpg') center 60% / cover no-repeat;
+        url('./assets/hero_poster_fast.webp') center 60% / cover no-repeat;
       pointer-events: none;
     }
     .tri-cover::after {
@@ -1463,7 +1435,7 @@
   <!-- Fixed Minimal Header -->
   <header class="site-header">
     <a href="#top" class="brand-id" onclick="switchMode('lp')">
-      <img src="./assets/header_omusubi_logo.png" alt="ひろしま駅弁" class="brand-logo-img">
+      <img src="./assets/header_omusubi_logo.webp" alt="ひろしま駅弁" class="brand-logo-img" decoding="async">
       <span class="brand-corp-name">広島駅弁当株式会社</span>
     </a>
 
@@ -1500,7 +1472,7 @@
     <!-- SECTION 01: FIRST VIEW (FV 4 Elements: Who / Benefit / Proof / Next Action) -->
     <section class="hero" id="top">
       <div class="hero-video-wrap" id="hero-video-wrap">
-        <video id="hero-video" src="./assets/hero_flames_clear.mp4" poster="./assets/hero_anago_5k.jpg" autoplay muted loop playsinline preload="auto"></video>
+        <video id="hero-video" class="vp-video" poster="./assets/hero_poster_fast.webp" muted loop playsinline preload="none"></video>
       </div>
       <div class="hero-overlay"></div>
 
@@ -1513,7 +1485,7 @@
         <div class="v-rl hero-ruby-tag">広島名物 ［ かつあなごめし ］</div>
 
         <div class="hero-calligraphy-wrap">
-          <img src="./assets/lid_calligraphy_light.png" alt="広島名物 活（かつ）あなごめし あじろや謹製">
+          <img src="./assets/lid_calligraphy_light.webp" alt="広島名物 活（かつ）あなごめし あじろや謹製" fetchpriority="high" decoding="async">
         </div>
 
         <div class="v-rl hero-catch">
@@ -1561,18 +1533,18 @@
 
         <div class="prologue-showcase">
           <div class="media-frame curtain-reveal focus-lit">
-            <img src="./assets/product_hero_dark.jpg" alt="広島名物 活あなごめし 掛け紙と八角の折">
+            <img src="./assets/product_hero_dark.webp" alt="広島名物 活あなごめし 掛け紙と八角の折" loading="lazy" decoding="async">
             <div class="media-caption">躍動する穴子の墨絵を配した掛け紙と、八角の折に隙間なく重ねた焼き穴子</div>
           </div>
           <div class="media-frame curtain-reveal focus-lit">
-            <video src="./assets/bento_reveal.mp4" autoplay muted loop playsinline preload="metadata"></video>
+            <video class="vp-video" data-src="./assets/bento_reveal.mp4" muted loop playsinline preload="none"></video>
             <div class="media-caption">広島駅構内厨房にて仕立てた直後の一折</div>
           </div>
         </div>
 
         <div class="workshop-banner reveal focus-lit">
           <div class="workshop-photo curtain-reveal">
-            <img src="./assets/shop_ajiroya.jpg" alt="広島駅 新幹線改札構内 弁当工房 あじろや 店舗外観">
+            <img src="./assets/shop_ajiroya.webp" alt="広島駅 新幹線改札構内 弁当工房 あじろや 店舗外観" loading="lazy" decoding="async">
           </div>
           <div class="workshop-copy">
             <span class="workshop-kicker">HIROSHIMA STATION SHINKANSEN CONCOURSE</span>
@@ -1599,7 +1571,7 @@
           <!-- Main 15.0s Brand CM (3s Hook + 5s Roast/Pump + 4s Reveal + 3s Stationary Rule) -->
           <div class="cm-theater">
             <div class="cm-video-box">
-              <video id="vid-cm15" src="./assets/brand_cm_15s.mp4" poster="./assets/grill_closeup.jpg" playsinline preload="metadata" controls></video>
+              <video id="vid-cm15" src="./assets/brand_cm_15s.mp4" poster="./assets/grill_closeup.webp" playsinline preload="none" controls></video>
             </div>
             <div class="cm-control-bar">
               <div class="cm-meta">
@@ -1613,7 +1585,7 @@
           <!-- Individual Stage Comparison Clips -->
           <div class="roast-cinema-grid">
             <div class="cinema-card">
-              <video id="vid-suyaki" src="./assets/step1_suyaki.mp4" autoplay muted loop playsinline preload="metadata"></video>
+              <video id="vid-suyaki" class="vp-video" data-src="./assets/step1_suyaki.mp4" poster="./assets/grill_closeup.webp" muted loop playsinline preload="none"></video>
               <div class="cinema-bar">
                 <div>
                   <strong>一度目｜白焼き（素焼き）</strong>
@@ -1624,7 +1596,7 @@
             </div>
 
             <div class="cinema-card">
-              <video id="vid-tare" src="./assets/hero_grill_sizzle.mp4" autoplay muted loop playsinline preload="metadata"></video>
+              <video id="vid-tare" class="vp-video" data-src="./assets/hero_grill_sizzle.mp4" poster="./assets/hero_poster_fast.webp" muted loop playsinline preload="none"></video>
               <div class="cinema-bar">
                 <div>
                   <strong>二度目｜秘伝のタレ焼き</strong>
@@ -1646,7 +1618,7 @@
 
           <div class="craft-row reveal">
             <div class="craft-photo">
-              <img src="./assets/craft_fillets.jpg" alt="活〆穴子の焼き上がり">
+              <img src="./assets/craft_fillets.webp" alt="活〆穴子の焼き上がり" loading="lazy" decoding="async">
             </div>
             <div>
               <div class="craft-header">
@@ -1659,7 +1631,7 @@
 
           <div class="craft-row reveal">
             <div class="craft-photo">
-              <img src="./assets/grill_closeup.jpg" alt="白焼き・蒸し・秘伝ダレの二度焼き">
+              <img src="./assets/grill_closeup.webp" alt="白焼き・蒸し・秘伝ダレの二度焼き" loading="lazy" decoding="async">
             </div>
             <div>
               <div class="craft-header">
@@ -1672,7 +1644,7 @@
 
           <div class="craft-row reveal">
             <div class="craft-photo">
-              <img src="./assets/craft_rice.jpg" alt="あなご出汁で炊き上げたご飯">
+              <img src="./assets/craft_rice.webp" alt="あなご出汁で炊き上げたご飯" loading="lazy" decoding="async">
             </div>
             <div>
               <div class="craft-header">
@@ -1685,7 +1657,7 @@
 
           <div class="craft-row reveal">
             <div class="craft-photo">
-              <img src="./assets/craft_slice.jpg" alt="広島駅厨房での手切りと八角の折への盛り付け">
+              <img src="./assets/craft_slice.webp" alt="広島駅厨房での手切りと八角の折への盛り付け" loading="lazy" decoding="async">
             </div>
             <div>
               <div class="craft-header">
@@ -1700,7 +1672,7 @@
     </section>
 
     <!-- SECTION 04: DARK-LACQUER OSHINAGAKI & 3-STEP TASTING -->
-    <section class="sec bg-lacquer" id="oshinagaki">
+    <section class="sec bg-lacquer sec-defer" id="oshinagaki">
       <div class="inner reveal">
         <span class="sec-kicker">OSHINAGAKI &amp; TASTING RITUAL</span>
         <h2 class="sec-title">お品書きと、三段階の召し上がり方</h2>
@@ -1709,7 +1681,7 @@
         <div class="oshinagaki-grid">
           <div class="box-stage">
             <div class="box-stage-inner">
-              <img src="./assets/oshinagaki_open_box.jpg" alt="活あなごめし お品書きマップ">
+              <img src="./assets/oshinagaki_open_box.webp" alt="活あなごめし お品書きマップ" loading="lazy" decoding="async">
               <button class="map-pin active" style="top: 40%; left: 52%;" onclick="selectOshi(0)" aria-label="一、二度焼き活あなご">一</button>
               <button class="map-pin" style="top: 63%; left: 83%;" onclick="selectOshi(1)" aria-label="二、あなご出汁炊きご飯">二</button>
               <button class="map-pin" style="top: 68%; left: 21%;" onclick="selectOshi(2)" aria-label="三、別添・秘伝の追いダレ">三</button>
@@ -1815,7 +1787,7 @@
         <div class="epilogue-grid stagger-group">
           <div class="epi-card stagger-item">
             <div class="epi-img contain">
-              <img src="./assets/craft_beer.png" alt="活あなごめし専用クラフトビール">
+              <img src="./assets/craft_beer.webp" alt="活あなごめし専用クラフトビール" loading="lazy" decoding="async">
             </div>
             <div class="epi-body">
               <div>
@@ -1829,7 +1801,7 @@
 
           <div class="epi-card stagger-item">
             <div class="epi-img">
-              <img src="./assets/sibling_meoto.jpg" alt="広島名物 夫婦（めおと）あなごめし">
+              <img src="./assets/sibling_meoto.webp" alt="広島名物 夫婦（めおと）あなごめし" loading="lazy" decoding="async">
             </div>
             <div class="epi-body">
               <div>
@@ -1860,7 +1832,7 @@
       </div>
 
       <div class="footer-sig">
-        <img src="./assets/hiroshima_ekiben_sig.png" alt="季節の味に心をこめて ひろしま駅弁 広島駅弁当株式会社">
+        <img src="./assets/hiroshima_ekiben_sig.png" alt="季節の味に心をこめて ひろしま駅弁 広島駅弁当株式会社" loading="lazy" decoding="async">
       </div>
 
       <div class="footer-nav">
@@ -1896,7 +1868,7 @@
                 広島駅でしか、<br>出会えない香ばしさがある。
               </div>
               <div style="width:146px;">
-                <img src="./assets/lid_calligraphy_light.png" alt="活あなごめし" style="width:100%; height:auto; display:block;">
+                <img src="./assets/lid_calligraphy_light.webp" alt="活あなごめし" loading="lazy" decoding="async" style="width:100%; height:auto; display:block;">
               </div>
               <div class="v-rl" style="font-size:9.5px; color:var(--gold); letter-spacing:0.16em;">
                 広島名物 ［ かつあなごめし ］
@@ -1904,7 +1876,7 @@
             </div>
 
             <div style="border-top:1px solid rgba(197,160,89,0.32); padding-top:8px; display:flex; flex-direction:column; align-items:center; gap:3px;">
-              <img src="./assets/header_omusubi_logo.png" alt="ひろしま駅弁" style="height:32px; width:auto; display:block;">
+              <img src="./assets/header_omusubi_logo.webp" alt="ひろしま駅弁" loading="lazy" decoding="async" style="height:32px; width:auto; display:block;">
               <span style="font-family:'Noto Sans JP',sans-serif; font-size:9.5px; font-weight:500; letter-spacing:0.14em; color:var(--ivory);">広島駅弁当株式会社</span>
             </div>
           </div>
@@ -1970,12 +1942,12 @@
               <p class="tri-p" style="margin-bottom:10px;">
                 「活（かつ）あなごめし」はインターネット通販を行っていません。広島駅の厨房で職人が穴子を焼き上げ、丁寧に切り分けて八角の折へ重ね、売店へそのまま届けているからです。広島駅を訪れた方だけが出会える一期一会の一折です。
               </p>
-              <img src="./assets/product_hero_dark.jpg" alt="掛け紙と八角の折" style="width:100%; height:168px; object-fit:cover; border:1px solid rgba(197,160,89,0.32); display:block;">
+              <img src="./assets/product_hero_dark.webp" alt="掛け紙と八角の折" loading="lazy" decoding="async" style="width:100%; height:168px; object-fit:cover; border:1px solid rgba(197,160,89,0.32); display:block;">
               <div style="font-size:9px; color:var(--muted); margin-top:4px;">躍動する穴子の墨絵掛け紙と、八角の折に重ねた焼き穴子</div>
             </div>
 
             <div style="border:1px solid rgba(197,160,89,0.34); background:rgba(255,255,255,0.03); padding:10px;">
-              <img src="./assets/shop_ajiroya.jpg" alt="弁当工房 あじろや" style="width:100%; height:146px; object-fit:cover; display:block; margin-bottom:8px; border:1px solid rgba(197,160,89,0.2);">
+              <img src="./assets/shop_ajiroya.webp" alt="弁当工房 あじろや" loading="lazy" decoding="async" style="width:100%; height:146px; object-fit:cover; display:block; margin-bottom:8px; border:1px solid rgba(197,160,89,0.2);">
               <div style="font-size:11.5px; font-weight:600; color:var(--gold-bright); line-height:1.55; margin-bottom:4px;">
                 新幹線改札構内<br>弁当工房「あじろや」にて<br>毎日製造しております。
               </div>
@@ -1994,7 +1966,7 @@
 
               <!-- Craft Beer -->
               <div style="display:grid; grid-template-columns:74px 1fr; gap:10px; align-items:center; padding:9px; border:1px solid rgba(197,160,89,0.28); background:rgba(255,255,255,0.02); margin-bottom:10px;">
-                <img src="./assets/craft_beer.png" alt="活あなごめし専用クラフトビール" style="width:74px; height:96px; object-fit:contain; background:#050506; padding:4px; display:block;">
+                <img src="./assets/craft_beer.webp" alt="活あなごめし専用クラフトビール" loading="lazy" decoding="async" style="width:74px; height:96px; object-fit:contain; background:#050506; padding:4px; display:block;">
                 <div>
                   <div style="font-size:8.8px; color:var(--gold-bright); letter-spacing:0.08em;">広島駅売店 ｜ 期間・数量限定</div>
                   <strong style="font-size:11.5px; color:var(--ivory); display:block; margin:2px 0 4px;">活あなごめし専用ビール</strong>
@@ -2009,7 +1981,7 @@
 
               <!-- Sibling Ekiben -->
               <div style="display:grid; grid-template-columns:84px 1fr; gap:10px; align-items:center; padding:9px; border:1px solid rgba(197,160,89,0.22); background:rgba(255,255,255,0.02);">
-                <img src="./assets/sibling_meoto.jpg" alt="夫婦あなごめし" style="width:84px; height:72px; object-fit:cover; display:block;">
+                <img src="./assets/sibling_meoto.webp" alt="夫婦あなごめし" loading="lazy" decoding="async" style="width:84px; height:72px; object-fit:cover; display:block;">
                 <div>
                   <div style="font-size:8.8px; color:var(--gold);">「焼」と「煮」の二つの系譜</div>
                   <strong style="font-size:11px; color:var(--ivory); display:block; margin:2px 0 3px;">夫婦あなごめし・炙り煮あなごめし</strong>
@@ -2059,7 +2031,7 @@
                 広島駅でしか、<br>出会えない香ばしさがある。
               </div>
               <div style="width:162px; filter:drop-shadow(0 8px 22px rgba(0,0,0,0.95));">
-                <img src="./assets/lid_calligraphy_light.png" alt="活あなごめし あじろや" style="width:100%; height:auto; display:block;">
+                <img src="./assets/lid_calligraphy_light.webp" alt="活あなごめし あじろや" loading="lazy" decoding="async" style="width:100%; height:auto; display:block;">
               </div>
               <div class="v-rl" style="font-size:10.5px; color:var(--gold-bright); letter-spacing:0.22em; text-shadow:0 2px 10px #000;">
                 広島名物 ［ かつあなごめし ］
@@ -2067,10 +2039,10 @@
             </div>
 
             <div style="position:relative; z-index:4; text-align:center; padding-bottom:6px;">
-              <div style="background:rgba(5,5,6,0.72); backdrop-filter:blur(4px); padding:8px 12px; border-radius:4px; border:1px solid rgba(197,160,89,0.28); margin-bottom:12px; font-size:10px; color:#f0eadf; line-height:1.65;">
+              <div style="background:rgba(5,5,6,0.78); padding:8px 12px; border-radius:4px; border:1px solid rgba(197,160,89,0.28); margin-bottom:12px; font-size:10px; color:#f0eadf; line-height:1.65;">
                 白焼き・蒸し・秘伝ダレの「二度焼き」お品書き読本
               </div>
-              <img src="./assets/header_omusubi_logo.png" alt="ひろしま駅弁" style="height:36px; width:auto; display:block; margin:0 auto 3px;">
+              <img src="./assets/header_omusubi_logo.webp" alt="ひろしま駅弁" loading="lazy" decoding="async" style="height:36px; width:auto; display:block; margin:0 auto 3px;">
               <div style="font-family:'Noto Sans JP',sans-serif; font-size:10px; font-weight:500; letter-spacing:0.14em; color:var(--ivory);">広島駅弁当株式会社</div>
             </div>
           </div>
@@ -2095,7 +2067,7 @@
               </p>
 
               <div class="tri-craft-card" style="margin-bottom:14px;">
-                <img src="./assets/craft_fillets.jpg" alt="一、活〆穴子">
+                <img src="./assets/craft_fillets.webp" alt="一、活〆穴子" loading="lazy" decoding="async">
                 <div class="tri-craft-head">
                   <span>一、活〆</span>
                   <strong>直火の焼きに耐えうる、活〆穴子の身の締まり</strong>
@@ -2106,7 +2078,7 @@
               </div>
 
               <div class="tri-craft-card">
-                <img src="./assets/hero_anago_5k.jpg" alt="二、二度焼">
+                <img src="./assets/hero_poster_fast.webp" alt="二、二度焼" loading="lazy" decoding="async">
                 <div class="tri-craft-head">
                   <span>二、二度焼</span>
                   <strong>白焼きの後に「蒸し」を入れ、秘伝のタレで二度焼く</strong>
@@ -2124,7 +2096,7 @@
             <span class="fold-tag">中面・中央（100mm）</span>
             <div>
               <div class="tri-craft-card" style="border-top:none; padding-top:0; margin-bottom:14px;">
-                <img src="./assets/craft_rice.jpg" alt="三、出汁飯">
+                <img src="./assets/craft_rice.webp" alt="三、出汁飯" loading="lazy" decoding="async">
                 <div class="tri-craft-head">
                   <span>三、出汁飯</span>
                   <strong>冷めても風味がふわりと広がる、あなご出汁炊きご飯</strong>
@@ -2135,7 +2107,7 @@
               </div>
 
               <div class="tri-craft-card" style="margin-bottom:14px;">
-                <img src="./assets/craft_slice.jpg" alt="四、手切り">
+                <img src="./assets/craft_slice.webp" alt="四、手切り" loading="lazy" decoding="async">
                 <div class="tri-craft-head">
                   <span>四、手切り</span>
                   <strong>駅の厨房で丁寧に包丁を入れ、八角の折へ隙間なく重ねる</strong>
@@ -2165,7 +2137,7 @@
               <h3 class="tri-h3">お品書きと、三つの順序</h3>
 
               <div style="position:relative; margin-bottom:10px; border:1px solid rgba(197,160,89,0.35);">
-                <img src="./assets/oshinagaki_open_box.jpg" alt="八角の折 お品書き" style="width:100%; height:164px; object-fit:cover; display:block;">
+                <img src="./assets/oshinagaki_open_box.webp" alt="八角の折 お品書き" loading="lazy" decoding="async" style="width:100%; height:164px; object-fit:cover; display:block;">
               </div>
 
               <div style="display:grid; gap:6px; font-size:10px; line-height:1.55; color:#dfd8ca;">
@@ -2207,13 +2179,37 @@
   </section>
 
   <script>
-    // 1. Opening Curtain Dismissal & Real QR Generation
-    window.addEventListener('load', () => {
-      setTimeout(() => {
-        const c = document.getElementById('curtain');
-        if (c) c.classList.add('hidden');
-      }, 900);
+    // 1. Fast Opening Curtain Dismissal (DOMContentLoaded + Tap-to-Skip — Never Blocked by Heavy Media!)
+    (function initFastEntry() {
+      const c = document.getElementById('curtain');
+      const dismiss = () => { if (c) c.classList.add('hidden'); };
+      if (c) c.addEventListener('click', dismiss, { once: true });
 
+      const onDomReady = () => {
+        setTimeout(dismiss, 450);
+
+        // Attach responsive hero video right after first paint (1080p Retina on mobile, 4K UHD on desktop)
+        setTimeout(() => {
+          const hv = document.getElementById('hero-video');
+          if (hv && !hv.src) {
+            const isMobile = window.innerWidth <= 820;
+            hv.src = isMobile ? './assets/hero_flames_sp.mp4' : './assets/hero_flames_4k_opt.mp4';
+            hv.play().catch(() => {});
+          }
+        }, 120);
+      };
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', onDomReady, { once: true });
+      } else {
+        onDomReady();
+      }
+      // Safety fallback
+      setTimeout(dismiss, 1400);
+    })();
+
+    // Deferred QR Code Generation (only after defer script loads)
+    window.addEventListener('load', () => {
       if (window.QRCode) {
         const targetUrl = window.location.href.startsWith('http')
           ? window.location.href.split('#')[0]
@@ -2243,7 +2239,43 @@
       }
     });
 
-    // 2. Scroll Reveal Observer (Calm Mist-to-Light Emergence + Center-Viewport Warm Focus)
+    // 1b. Viewport Video Lifecycle Controller (Lazy-loads below-fold videos & pauses off-screen videos for 60fps scroll!)
+    (function initVideoLifecycle() {
+      const preloadObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const v = entry.target;
+            if (v.dataset.src && !v.src) {
+              v.src = v.dataset.src;
+            }
+            preloadObs.unobserve(v);
+          }
+        });
+      }, { rootMargin: '320px 0px' });
+
+      const playPauseObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const v = entry.target;
+          if (entry.isIntersecting) {
+            if (v.src && v.paused) {
+              v.play().catch(() => {});
+            }
+          } else {
+            // Pause offscreen video unless the user explicitly turned its audio ON
+            if (!v.paused && v.muted) {
+              v.pause();
+            }
+          }
+        });
+      }, { threshold: 0.05 });
+
+      document.querySelectorAll('.vp-video').forEach(v => {
+        if (v.dataset.src) preloadObs.observe(v);
+        playPauseObs.observe(v);
+      });
+    })();
+
+    // 2. Scroll Reveal Observer (100% GPU Compositor-Only Soft Emergence)
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -2251,10 +2283,10 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    }, { threshold: 0.10, rootMargin: '0px 0px -5% 0px' });
     document.querySelectorAll('.reveal, .curtain-reveal, .stagger-group').forEach(el => observer.observe(el));
 
-    // Center-Viewport Warm-Ember Spotlight (softly highlights the block currently in front of the reader)
+    // Center-Viewport Warm-Ember Border Focus
     const focusObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         entry.target.classList.toggle('in-focus', entry.isIntersecting);
@@ -2262,12 +2294,11 @@
     }, { threshold: 0.35, rootMargin: '-18% 0px -18% 0px' });
     document.querySelectorAll('.focus-lit, .craft-row, .epi-card').forEach(el => focusObserver.observe(el));
 
-    // 2b. Gentle Gold Scroll Progress Thread & Subtle Hero Depth Drift (Reduced-Motion Safe)
+    // 2b. Zero-Jank Scroll Listener (Pure GPU scaleX on progress bar + tracks active scroll for canvas throttling)
+    let isActivelyScrolling = false;
+    let scrollIdleTimer = null;
     (function initGentleScrollEffects() {
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const progressBar = document.getElementById('scroll-progress');
-      const heroVideoWrap = document.getElementById('hero-video-wrap');
-      const heroBottom = document.querySelector('.hero-bottom');
       let ticking = false;
 
       function updateOnScroll() {
@@ -2278,23 +2309,12 @@
         if (progressBar) {
           progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
         }
-        if (!reduced && currentMode === 'lp') {
-          const vh = window.innerHeight || 800;
-          const heroProgress = Math.min(1, Math.max(0, scrollY / (vh * 0.95)));
-          if (heroVideoWrap) {
-            heroVideoWrap.style.filter = `brightness(${(1 - heroProgress * 0.25).toFixed(3)})`;
-          }
-          if (heroBottom) {
-            if (scrollY > 10) {
-              heroBottom.style.opacity = `${Math.max(0.15, 1 - heroProgress * 0.95).toFixed(3)}`;
-            } else {
-              heroBottom.style.opacity = '';
-            }
-          }
-        }
       }
 
       window.addEventListener('scroll', () => {
+        isActivelyScrolling = true;
+        clearTimeout(scrollIdleTimer);
+        scrollIdleTimer = setTimeout(() => { isActivelyScrolling = false; }, 140);
         if (!ticking) {
           ticking = true;
           requestAnimationFrame(updateOnScroll);
@@ -2384,6 +2404,9 @@
       const vid = document.getElementById(videoId);
       const btn = document.getElementById(btnId);
       if (!vid || !btn) return;
+      if (vid.dataset.src && !vid.src) {
+        vid.src = vid.dataset.src;
+      }
       const wasMuted = vid.muted;
       muteAllVideos();
       const cm = document.getElementById('vid-cm15');
@@ -2432,67 +2455,77 @@
       document.body.classList.toggle('en');
     }
 
-    // 7. Ambient Charcoal Ember & Rising Steam Motion Canvas
+    // 7. Ultra-Lightweight Sprite-Cached Ember & Steam Canvas (0.5x Resolution, 30fps, Scroll-Aware)
     (function initEmbers() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const canvas = document.getElementById('ember-canvas');
       if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      let w = canvas.width = window.innerWidth;
-      let h = canvas.height = window.innerHeight;
+      const ctx = canvas.getContext('2d', { alpha: true });
+      const scale = 0.5;
+      let w = canvas.width = Math.max(1, Math.floor(window.innerWidth * scale));
+      let h = canvas.height = Math.max(1, Math.floor(window.innerHeight * scale));
 
       window.addEventListener('resize', () => {
-        w = canvas.width = window.innerWidth;
-        h = canvas.height = window.innerHeight;
-      });
+        w = canvas.width = Math.max(1, Math.floor(window.innerWidth * scale));
+        h = canvas.height = Math.max(1, Math.floor(window.innerHeight * scale));
+      }, { passive: true });
 
-      const embers = Array.from({ length: 26 }, () => ({
+      // Pre-render Steam Sprite ONCE (zero createRadialGradient per frame!)
+      const steamSprite = document.createElement('canvas');
+      steamSprite.width = steamSprite.height = 64;
+      const sctx = steamSprite.getContext('2d');
+      const sgrad = sctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      sgrad.addColorStop(0, 'rgba(235, 225, 205, 1)');
+      sgrad.addColorStop(1, 'rgba(235, 225, 205, 0)');
+      sctx.fillStyle = sgrad;
+      sctx.fillRect(0, 0, 64, 64);
+
+      const embers = Array.from({ length: 18 }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        r: Math.random() * 1.7 + 0.6,
-        vy: -(Math.random() * 0.42 + 0.16),
-        vx: (Math.random() - 0.5) * 0.25,
-        alpha: Math.random() * 0.52 + 0.14,
+        r: Math.random() * 1.1 + 0.5,
+        vy: -(Math.random() * 0.36 + 0.14),
+        vx: (Math.random() - 0.5) * 0.2,
+        alpha: Math.random() * 0.5 + 0.15,
         phase: Math.random() * Math.PI * 2
       }));
 
-      const steams = Array.from({ length: 6 }, () => ({
+      const steams = Array.from({ length: 4 }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        r: Math.random() * 90 + 60,
-        vy: -(Math.random() * 0.20 + 0.08),
-        vx: (Math.random() - 0.5) * 0.14,
-        alpha: Math.random() * 0.030 + 0.010
+        r: Math.random() * 48 + 34,
+        vy: -(Math.random() * 0.18 + 0.08),
+        vx: (Math.random() - 0.5) * 0.1,
+        alpha: Math.random() * 0.028 + 0.010
       }));
 
+      let frameToggle = false;
       function render() {
+        requestAnimationFrame(render);
+        // Throttle to 30fps and yield completely during active scroll bursts for 100% butter-smooth scrolling
+        frameToggle = !frameToggle;
+        if (frameToggle || isActivelyScrolling || document.hidden) return;
+
         ctx.clearRect(0, 0, w, h);
 
         for (const s of steams) {
           s.y += s.vy;
           s.x += s.vx;
           if (s.y < -s.r) { s.y = h + s.r; s.x = Math.random() * w; }
-          const grad = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r);
-          grad.addColorStop(0, `rgba(235, 225, 205, ${s.alpha})`);
-          grad.addColorStop(1, 'rgba(235, 225, 205, 0)');
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.globalAlpha = s.alpha;
+          ctx.drawImage(steamSprite, s.x - s.r, s.y - s.r, s.r * 2, s.r * 2);
         }
 
+        ctx.fillStyle = '#daa552';
         for (const p of embers) {
-          p.phase += 0.024;
+          p.phase += 0.04;
           p.y += p.vy;
-          p.x += p.vx + Math.sin(p.phase) * 0.16;
-          if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
-          const flicker = p.alpha * (0.65 + 0.35 * Math.sin(p.phase * 2));
-          ctx.fillStyle = `rgba(218, 165, 82, ${flicker})`;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fill();
+          p.x += p.vx + Math.sin(p.phase) * 0.14;
+          if (p.y < -6) { p.y = h + 6; p.x = Math.random() * w; }
+          ctx.globalAlpha = p.alpha * (0.65 + 0.35 * Math.sin(p.phase * 2));
+          ctx.fillRect(p.x, p.y, p.r * 1.8, p.r * 1.8);
         }
-
-        requestAnimationFrame(render);
+        ctx.globalAlpha = 1;
       }
       render();
     })();
