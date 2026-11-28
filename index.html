@@ -1224,6 +1224,198 @@
       display: block;
     }
 
+    /* A4 Tri-Fold Pamphlet Showcase (297mm : 210mm Ratio = Vertical Folded 99mm x 210mm) */
+    #pamphlet-showcase {
+      display: none;
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      padding: 112px 20px 80px;
+      background: radial-gradient(circle at 50% 20%, #191817 0%, #070708 100%);
+    }
+    .pamphlet-wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .sheet-label-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 36px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--gold-line);
+    }
+    .sheet-label-bar strong {
+      color: var(--gold-bright);
+      font-size: 15px;
+      letter-spacing: 0.12em;
+    }
+    .sheet-label-bar span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .trifold-scroll {
+      overflow-x: auto;
+      padding-bottom: 12px;
+    }
+    .trifold-sheet {
+      width: 1080px;
+      height: 764px; /* Exact 297 : 210 A4 Landscape proportion */
+      margin: 0 auto;
+      display: grid;
+      background: #08080a;
+      border: 1px solid rgba(197, 160, 89, 0.42);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.82);
+      position: relative;
+      text-align: left;
+    }
+    /* Outside: Flap 97mm | Back 100mm | Front Cover 100mm */
+    .trifold-sheet.outside {
+      grid-template-columns: 97fr 100fr 100fr;
+    }
+    /* Inside: Left 100mm | Center 100mm | Right Flap 97mm */
+    .trifold-sheet.inside {
+      grid-template-columns: 100fr 100fr 97fr;
+    }
+    .tri-panel {
+      position: relative;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      border-right: 1px dashed rgba(197, 160, 89, 0.35);
+    }
+    .tri-panel:last-child { border-right: none; }
+    .fold-tag {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      color: rgba(226, 193, 124, 0.72);
+      background: rgba(0, 0, 0, 0.55);
+      padding: 1px 6px;
+      border: 1px solid rgba(197, 160, 89, 0.25);
+      border-radius: 2px;
+      z-index: 5;
+    }
+    .tri-cover {
+      background: #050506;
+    }
+    .tri-cover-bg {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 58%;
+      background:
+        linear-gradient(to bottom, #050506 0%, rgba(5,5,6,0.72) 20%, rgba(5,5,6,0.10) 52%, rgba(5,5,6,0.72) 82%, rgba(5,5,6,0.95) 100%),
+        url('./assets/hero_anago_5k.jpg') center 60% / cover no-repeat;
+      pointer-events: none;
+    }
+    .tri-cover::after {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      pointer-events: none;
+      z-index: 3;
+    }
+    .tri-flap {
+      background: linear-gradient(180deg, #0d0d10 0%, #13110f 100%);
+    }
+    .tri-back {
+      background: #09090b;
+    }
+    .tri-inside-dark {
+      background: linear-gradient(180deg, #0b0b0d 0%, #11100e 100%);
+    }
+    .tri-inside-lacquer {
+      background: radial-gradient(circle at 50% 25%, #1a1612 0%, #0b0a09 100%);
+    }
+    .tri-kicker {
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .tri-h3 {
+      margin: 0 0 8px;
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--ivory);
+      letter-spacing: 0.06em;
+    }
+    .tri-p {
+      margin: 0;
+      font-size: 10.8px;
+      line-height: 1.78;
+      color: #d8d1c3;
+      text-align: justify;
+    }
+    .tri-craft-card {
+      border-top: 1px solid rgba(197, 160, 89, 0.24);
+      padding-top: 10px;
+    }
+    .tri-craft-card img {
+      width: 100%;
+      height: 118px;
+      object-fit: cover;
+      border: 1px solid rgba(197, 160, 89, 0.28);
+      display: block;
+      margin-bottom: 7px;
+    }
+    .tri-craft-head {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      margin-bottom: 4px;
+    }
+    .tri-craft-head span {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+    }
+    .tri-craft-head strong {
+      font-size: 12px;
+      color: var(--ivory);
+      line-height: 1.4;
+    }
+    .tri-step-flow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      margin: 6px 0;
+      font-size: 9.5px;
+      color: var(--gold-bright);
+      background: rgba(197, 160, 89, 0.09);
+      border: 1px solid rgba(197, 160, 89, 0.28);
+      padding: 3px 6px;
+    }
+    #pamphlet-qrcode {
+      width: 78px;
+      height: 78px;
+      padding: 5px;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    #pamphlet-qrcode img, #pamphlet-qrcode canvas {
+      width: 68px !important;
+      height: 68px !important;
+      display: block;
+    }
+
     [data-lang="en"] { display: none; }
     body.en [data-lang="ja"] { display: none; }
     body.en [data-lang="en"] { display: block; }
@@ -1289,8 +1481,12 @@
         <span id="sound-label">焼き音 OFF</span>
       </button>
 
-      <button class="pill-btn" id="mode-toggle-btn" onclick="toggleCardView()">
-        QRカード設計図
+      <button class="pill-btn" id="mode-card-btn" onclick="switchMode(currentMode === 'card' ? 'lp' : 'card')">
+        QRカード（表裏）
+      </button>
+
+      <button class="pill-btn" id="mode-pamphlet-btn" onclick="switchMode(currentMode === 'pamphlet' ? 'lp' : 'pamphlet')">
+        A4三つ折りパンフ
       </button>
 
       <button class="pill-btn" onclick="toggleLanguage()">JP/EN</button>
@@ -1679,27 +1875,27 @@
     </footer>
   </main>
 
-  <!-- ==================== QR CARD DESIGN SHOWCASE ==================== -->
+  <!-- ==================== QR CARD DESIGN SHOWCASE (REVISED) ==================== -->
   <section id="card-showcase">
     <div class="inner" style="text-align:center;">
       <span class="sec-kicker">INSERT CARD SPECIFICATION — 55mm × 91mm</span>
-      <h2 class="sec-title" style="margin-bottom:12px;">名刺サイズQRコード付きカード（裏表）実動設計図</h2>
-      <p style="color:var(--muted); font-size:14px; max-width:640px; margin:0 auto;">
-        蓋（`活あなごめし_1丁.ai`）の筆文字・円相あなご墨絵・朱印を抽出し、漆黒で統一した縦使いの添え状カードです。右側のQRコードはスマートフォンで実際に読み取って本LPを開けます。
+      <h2 class="sec-title" style="margin-bottom:12px;">名刺サイズQRコード付きカード（裏表）改訂版</h2>
+      <p style="color:var(--muted); font-size:14px; max-width:680px; margin:0 auto;">
+        「創業明治三十四年　廣島驛辯當」、透過おむすびロゴ＋「広島駅弁当株式会社」、「新幹線改札構内　弁当工房『あじろや』」、および「白焼き・蒸し・秘伝ダレの二度焼き／八角の折」をすべて反映した名刺サイズ（55mm×91mm）カードです。
       </p>
 
       <div class="card-pair">
         <!-- FRONT -->
         <div>
-          <div style="margin-bottom:12px; font-size:12.5px; color:var(--gold); letter-spacing:0.14em;">【オモテ面】漆黒 × 蓋筆文字ベクター × 朱印</div>
+          <div style="margin-bottom:12px; font-size:12.5px; color:var(--gold); letter-spacing:0.14em;">【オモテ面】漆黒 × 蓋筆文字ベクター × 透過おむすびロゴ</div>
           <div class="print-card front">
-            <div style="font-size:10px; letter-spacing:0.24em; color:var(--gold); margin-top:4px;">創業明治三十四年・廣島驛</div>
+            <div style="font-size:10.5px; letter-spacing:0.22em; color:var(--gold-bright); margin-top:4px;">創業明治三十四年　廣島驛辯當</div>
 
-            <div style="display:flex; justify-content:center; align-items:center; gap:14px; height:290px; padding:0 4px;">
-              <div class="v-rl" style="font-size:12.5px; color:#ddd5c7; line-height:2.0; letter-spacing:0.18em;">
-                なぜ、広島駅でしか<br>出会えないのか。
+            <div style="display:flex; justify-content:center; align-items:center; gap:14px; height:272px; padding:0 4px;">
+              <div class="v-rl" style="font-size:12px; color:#e6dfd2; line-height:2.05; letter-spacing:0.18em;">
+                広島駅でしか、<br>出会えない香ばしさがある。
               </div>
-              <div style="width:152px;">
+              <div style="width:146px;">
                 <img src="./assets/lid_calligraphy_light.png" alt="活あなごめし" style="width:100%; height:auto; display:block;">
               </div>
               <div class="v-rl" style="font-size:9.5px; color:var(--gold); letter-spacing:0.16em;">
@@ -1707,41 +1903,305 @@
               </div>
             </div>
 
-            <div style="border-top:1px solid rgba(197,160,89,0.28); padding-top:9px;">
-              <img src="./assets/hiroshima_ekiben_sig.png" alt="ひろしま駅弁 広島駅弁当株式会社" style="height:28px; width:auto; display:block; margin:0 auto;">
+            <div style="border-top:1px solid rgba(197,160,89,0.32); padding-top:8px; display:flex; flex-direction:column; align-items:center; gap:3px;">
+              <img src="./assets/header_omusubi_logo.png" alt="ひろしま駅弁" style="height:32px; width:auto; display:block;">
+              <span style="font-family:'Noto Sans JP',sans-serif; font-size:9.5px; font-weight:500; letter-spacing:0.14em; color:var(--ivory);">広島駅弁当株式会社</span>
             </div>
           </div>
         </div>
 
         <!-- BACK -->
         <div>
-          <div style="margin-bottom:12px; font-size:12.5px; color:var(--gold); letter-spacing:0.14em;">【ウラ面】生成り和紙 × 実動QRコード（スマホ読取可）</div>
+          <div style="margin-bottom:12px; font-size:12.5px; color:var(--gold); letter-spacing:0.14em;">【ウラ面】生成り和紙 × 弁当工房「あじろや」表記 × 実動QR</div>
           <div class="print-card back">
             <div style="margin-top:4px;">
-              <div style="font-size:10px; color:#6b563b; margin-bottom:8px;">お買い求めいただき誠にありがとうございます</div>
-              <div style="font-size:13.5px; font-weight:700; line-height:1.65; color:#151412;">
-                一口目の前に、あるいは旅の余韻に。<br>十五秒の焼き音と、<br>百二十五年の手仕事を紐解く。
+              <div style="font-size:9.5px; color:#6b563b; margin-bottom:7px;">お買い求めいただき誠にありがとうございます</div>
+              <div style="font-size:13px; font-weight:700; line-height:1.62; color:#151412;">
+                白焼き・蒸し・秘伝ダレの<br>「二度焼き」で仕立てた一折。<br>八角の折の物語を音と映像で。
               </div>
             </div>
 
             <div>
               <div id="real-qrcode" title="スマートフォンで読み取ると本LPが開きます"></div>
-              <div style="font-size:10.5px; font-weight:700; color:var(--shu); margin-top:8px;">▲ 十五秒の焼き音と物語を聴く</div>
-              <div style="font-size:8.5px; color:#4a463f; line-height:1.4; margin-top:4px; font-family:Georgia,serif;">
-                Scan to experience the 15s roasting film &amp; 125-year<br>craft of "Katsu-Anagomeshi" (Grilled Conger Eel).
+              <div style="font-size:10.5px; font-weight:700; color:var(--shu); margin-top:8px;">▲ 十五秒の焼き音と手仕事を聴く</div>
+              <div style="font-size:8px; color:#4a463f; line-height:1.4; margin-top:3px; font-family:Georgia,serif;">
+                Scan to watch the 15s double-grilling film &amp; story<br>of "Katsu-Anagomeshi" (Grilled Conger Eel).
               </div>
             </div>
 
-            <div style="border-top:1px solid rgba(0,0,0,0.14); padding-top:8px; font-size:9.5px; color:#3d3932; line-height:1.5;">
-              <strong style="display:block; font-size:11px; color:#111; letter-spacing:0.08em;">広島名物 活（かつ）あなごめし</strong>
-              広島駅構内厨房 謹製 ｜ 広島駅弁当株式会社
+            <div style="border-top:1px solid rgba(0,0,0,0.16); padding-top:7px; font-size:8.8px; color:#2b2823; line-height:1.52;">
+              <strong style="display:block; font-size:10.5px; color:#111; letter-spacing:0.06em; margin-bottom:2px;">広島名物 活（かつ）あなごめし</strong>
+              新幹線改札構内　弁当工房「あじろや」にて<br>毎日製造しております。<br>
+              <span style="font-family:'Noto Sans JP',sans-serif; font-size:8.5px; font-weight:600; color:#111;">広島駅弁当株式会社</span>
             </div>
           </div>
         </div>
       </div>
 
-      <div style="margin-top:44px;">
-        <button class="cta-outline" style="background:transparent; cursor:pointer; font-family:inherit;" onclick="switchMode('lp')">LP本編プレビューへ戻る</button>
+      <div style="margin-top:44px; display:flex; justify-content:center; gap:16px; flex-wrap:wrap;">
+        <button class="cta-outline" style="background:transparent; cursor:pointer; font-family:inherit;" onclick="switchMode('pamphlet')">縦型パンフレット（A4三つ折り）を見る →</button>
+        <button class="cta-outline" style="background:transparent; cursor:pointer; font-family:inherit;" onclick="switchMode('lp')">LP本編へ戻る</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VERTICAL A4 TRI-FOLD PAMPHLET SHOWCASE ==================== -->
+  <section id="pamphlet-showcase">
+    <div class="pamphlet-wrap" style="text-align:center;">
+      <span class="sec-kicker">VERTICAL TRI-FOLD PAMPHLET — A4 LANDSCAPE (297mm × 210mm → 100mm × 210mm)</span>
+      <h2 class="sec-title" style="margin-bottom:12px;">縦型パンフレット（A4巻き三つ折り・全6面）実寸比率設計</h2>
+      <p style="color:var(--muted); font-size:14px; max-width:740px; margin:0 auto;">
+        展開A4ヨコ（297mm×210mm）を巻き三つ折りにした、縦型仕上がり（幅100mm×高さ210mm）のリーフレット設計です。内側に巻き込む面を97mm（他2面を各100mm）に設定し、折った際に美しく揃う印刷実務規格で組んでいます。
+      </p>
+
+      <!-- SHEET 1: OUTSIDE (Flap 97mm | Back Cover 100mm | Front Cover 100mm) -->
+      <div class="sheet-label-bar">
+        <strong>【オモテ面（外側展開）】左：中折り込み面（97mm）｜ 中央：裏表紙（100mm）｜ 右：表紙（100mm）</strong>
+        <span>仕上がり縦型 100mm × 210mm（右端が表紙になります）</span>
+      </div>
+      <div class="trifold-scroll">
+        <div class="trifold-sheet outside">
+          <!-- LEFT: INNER FLAP (97mm — First panel seen when opening the cover) -->
+          <div class="tri-panel tri-flap">
+            <span class="fold-tag">中折り込み面（97mm）</span>
+            <div>
+              <span class="tri-kicker">PROLOGUE</span>
+              <h3 class="tri-h3">通販では届かない、<br>駅の厨房から届く熱と香り。</h3>
+              <p class="tri-p" style="margin-bottom:10px;">
+                「活（かつ）あなごめし」はインターネット通販を行っていません。広島駅の厨房で職人が穴子を焼き上げ、丁寧に切り分けて八角の折へ重ね、売店へそのまま届けているからです。広島駅を訪れた方だけが出会える一期一会の一折です。
+              </p>
+              <img src="./assets/product_hero_dark.jpg" alt="掛け紙と八角の折" style="width:100%; height:168px; object-fit:cover; border:1px solid rgba(197,160,89,0.32); display:block;">
+              <div style="font-size:9px; color:var(--muted); margin-top:4px;">躍動する穴子の墨絵掛け紙と、八角の折に重ねた焼き穴子</div>
+            </div>
+
+            <div style="border:1px solid rgba(197,160,89,0.34); background:rgba(255,255,255,0.03); padding:10px;">
+              <img src="./assets/shop_ajiroya.jpg" alt="弁当工房 あじろや" style="width:100%; height:146px; object-fit:cover; display:block; margin-bottom:8px; border:1px solid rgba(197,160,89,0.2);">
+              <div style="font-size:11.5px; font-weight:600; color:var(--gold-bright); line-height:1.55; margin-bottom:4px;">
+                新幹線改札構内<br>弁当工房「あじろや」にて<br>毎日製造しております。
+              </div>
+              <p class="tri-p" style="font-size:9.8px;">
+                ご乗車前のひとときに、その日の朝に焼き上げた出来立ての香ばしさをお受け取りいただけます。
+              </p>
+            </div>
+          </div>
+
+          <!-- CENTER: BACK COVER (100mm) -->
+          <div class="tri-panel tri-back">
+            <span class="fold-tag">裏表紙（100mm）</span>
+            <div>
+              <span class="tri-kicker">NEXT JOURNEY AT HIROSHIMA</span>
+              <h3 class="tri-h3">また広島駅でお会いできる日に。</h3>
+
+              <!-- Craft Beer -->
+              <div style="display:grid; grid-template-columns:74px 1fr; gap:10px; align-items:center; padding:9px; border:1px solid rgba(197,160,89,0.28); background:rgba(255,255,255,0.02); margin-bottom:10px;">
+                <img src="./assets/craft_beer.png" alt="活あなごめし専用クラフトビール" style="width:74px; height:96px; object-fit:contain; background:#050506; padding:4px; display:block;">
+                <div>
+                  <div style="font-size:8.8px; color:var(--gold-bright); letter-spacing:0.08em;">広島駅売店 ｜ 期間・数量限定</div>
+                  <strong style="font-size:11.5px; color:var(--ivory); display:block; margin:2px 0 4px;">活あなごめし専用ビール</strong>
+                  <p class="tri-p" style="font-size:9.5px; line-height:1.58;">
+                    料理人と地元ブルワリーが共同醸造した「和山椒香るベルジャンホワイト（Alc.4.5%・350ml）」。期間・数量限定でのご用意だからこそ味わえる特別なひと時をどうぞ。
+                  </p>
+                </div>
+              </div>
+              <div style="font-size:8.2px; color:var(--muted); line-height:1.45; margin-bottom:12px;">
+                ※期間・数量限定販売のため売切れの際はご容赦ください。※20歳未満の方の飲酒は法律で禁じられています。妊娠中・授乳期の飲酒はお控えください。
+              </div>
+
+              <!-- Sibling Ekiben -->
+              <div style="display:grid; grid-template-columns:84px 1fr; gap:10px; align-items:center; padding:9px; border:1px solid rgba(197,160,89,0.22); background:rgba(255,255,255,0.02);">
+                <img src="./assets/sibling_meoto.jpg" alt="夫婦あなごめし" style="width:84px; height:72px; object-fit:cover; display:block;">
+                <div>
+                  <div style="font-size:8.8px; color:var(--gold);">「焼」と「煮」の二つの系譜</div>
+                  <strong style="font-size:11px; color:var(--ivory); display:block; margin:2px 0 3px;">夫婦あなごめし・炙り煮あなごめし</strong>
+                  <p class="tri-p" style="font-size:9.3px; line-height:1.55;">
+                    柔らかく炊き上げた定番「夫婦あなごめし」など、広島駅直営売店にて食べ比べもお愉しみいただけます。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- QR & Compliance Footer -->
+            <div>
+              <div style="display:flex; align-items:center; gap:12px; padding:10px; border:1px solid var(--gold); background:rgba(197,160,89,0.07); margin-bottom:10px;">
+                <div id="pamphlet-qrcode"></div>
+                <div>
+                  <div style="font-size:10.5px; font-weight:700; color:var(--gold-bright); margin-bottom:3px;">◀ 十五秒の「二度焼き」映像と音を聴く</div>
+                  <div style="font-size:9px; color:#dcd5c7; line-height:1.5;">
+                    弁当工房「あじろや」での焼き音と物語をスマートフォンでご覧いただけます。
+                  </div>
+                </div>
+              </div>
+
+              <div style="font-size:8.2px; color:var(--muted); line-height:1.52; border-top:1px solid rgba(255,255,255,0.14); padding-top:8px;">
+                ・特定原材料等のアレルギー表示・栄養成分・消費期限は折箱貼付の表示ラベルをご確認ください。<br>
+                ・当社は食品安全マネジメント規格（JFS-B規格）の適合証明を取得し衛生管理を徹底しております。<br>
+                <div style="margin-top:5px; display:flex; justify-content:space-between; align-items:center; color:var(--ivory); font-family:'Noto Sans JP',sans-serif; font-size:9px;">
+                  <strong>広島駅弁当株式会社</strong>
+                  <span>https://ekibento.co.jp/</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: FRONT COVER (100mm) -->
+          <div class="tri-panel tri-cover">
+            <span class="fold-tag">表紙（100mm）</span>
+            <div class="tri-cover-bg"></div>
+
+            <div style="position:relative; z-index:4; text-align:center; padding-top:8px;">
+              <div style="font-size:10.5px; letter-spacing:0.24em; color:var(--gold-bright); border-top:1px solid var(--gold-line); border-bottom:1px solid var(--gold-line); padding:5px 0; display:inline-block;">
+                創業明治三十四年　廣島驛辯當
+              </div>
+            </div>
+
+            <div style="position:relative; z-index:4; display:flex; justify-content:center; align-items:center; gap:18px; margin:8px 0 auto; padding-top:14px;">
+              <div class="v-rl" style="font-size:13.5px; color:#f4efe6; line-height:2.15; letter-spacing:0.22em; height:235px; text-shadow:0 3px 16px #000;">
+                広島駅でしか、<br>出会えない香ばしさがある。
+              </div>
+              <div style="width:162px; filter:drop-shadow(0 8px 22px rgba(0,0,0,0.95));">
+                <img src="./assets/lid_calligraphy_light.png" alt="活あなごめし あじろや" style="width:100%; height:auto; display:block;">
+              </div>
+              <div class="v-rl" style="font-size:10.5px; color:var(--gold-bright); letter-spacing:0.22em; text-shadow:0 2px 10px #000;">
+                広島名物 ［ かつあなごめし ］
+              </div>
+            </div>
+
+            <div style="position:relative; z-index:4; text-align:center; padding-bottom:6px;">
+              <div style="background:rgba(5,5,6,0.72); backdrop-filter:blur(4px); padding:8px 12px; border-radius:4px; border:1px solid rgba(197,160,89,0.28); margin-bottom:12px; font-size:10px; color:#f0eadf; line-height:1.65;">
+                白焼き・蒸し・秘伝ダレの「二度焼き」お品書き読本
+              </div>
+              <img src="./assets/header_omusubi_logo.png" alt="ひろしま駅弁" style="height:36px; width:auto; display:block; margin:0 auto 3px;">
+              <div style="font-family:'Noto Sans JP',sans-serif; font-size:10px; font-weight:500; letter-spacing:0.14em; color:var(--ivory);">広島駅弁当株式会社</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SHEET 2: INSIDE 3-PANEL SPREAD (100mm | 100mm | 97mm) -->
+      <div class="sheet-label-bar" style="margin-top:48px;">
+        <strong>【ウラ面（中面3面パノラマ）】左：手仕事①②（100mm）｜ 中央：手仕事③④＆穴子文化（100mm）｜ 右：お品書き＆三つの順序（97mm）</strong>
+        <span>全開時に左から右へ読み進める見開き構成</span>
+      </div>
+      <div class="trifold-scroll">
+        <div class="trifold-sheet inside">
+          <!-- INSIDE LEFT (100mm): Craft 1 & 2 -->
+          <div class="tri-panel tri-inside-dark">
+            <span class="fold-tag">中面・左（100mm）</span>
+            <div>
+              <span class="tri-kicker">FOUR PILLARS OF CRAFT</span>
+              <h3 class="tri-h3">一折を支える、四つの手仕事</h3>
+              <p class="tri-p" style="margin-bottom:12px;">
+                金のゴム紐を外し、八角の折を開けた瞬間に立ちのぼる香ばしさ。その背景にある四つの工程をご紹介します。
+              </p>
+
+              <div class="tri-craft-card" style="margin-bottom:14px;">
+                <img src="./assets/craft_fillets.jpg" alt="一、活〆穴子">
+                <div class="tri-craft-head">
+                  <span>一、活〆</span>
+                  <strong>直火の焼きに耐えうる、活〆穴子の身の締まり</strong>
+                </div>
+                <p class="tri-p">
+                  「活（かつ）あなごめし」の名は、鮮度を保った活〆の穴子を用いることに由来します。直火で焼いても身が縮まず、弾力と澄んだ脂が残る個体だけを見極めて仕入れています。
+                </p>
+              </div>
+
+              <div class="tri-craft-card">
+                <img src="./assets/hero_anago_5k.jpg" alt="二、二度焼">
+                <div class="tri-craft-head">
+                  <span>二、二度焼</span>
+                  <strong>白焼きの後に「蒸し」を入れ、秘伝のタレで二度焼く</strong>
+                </div>
+                <div class="tri-step-flow" style="white-space:nowrap;">① 白焼き（素焼き） ─▶ ② 蒸し（ふっくら） ─▶ ③ 秘伝ダレ二度焼き</div>
+                <p class="tri-p">
+                  最初は白焼きにして余分な脂を落とし、そこに「蒸し」の工程を入れることで身をふっくらと柔らかく仕立てます。仕上げの二度焼きで秘伝のタレを纏わせ、香ばしい照りを引き出します。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- INSIDE CENTER (100mm): Craft 3 & 4 + Setouchi Culture -->
+          <div class="tri-panel tri-inside-dark">
+            <span class="fold-tag">中面・中央（100mm）</span>
+            <div>
+              <div class="tri-craft-card" style="border-top:none; padding-top:0; margin-bottom:14px;">
+                <img src="./assets/craft_rice.jpg" alt="三、出汁飯">
+                <div class="tri-craft-head">
+                  <span>三、出汁飯</span>
+                  <strong>冷めても風味がふわりと広がる、あなご出汁炊きご飯</strong>
+                </div>
+                <p class="tri-p">
+                  焼き穴子の下に敷き詰めているのは、あなごのだし汁で炊き上げたご飯です。新幹線の車内など少し時間が経って召し上がる場面を見据え、冷めても旨みが立つ水加減で炊いています。
+                </p>
+              </div>
+
+              <div class="tri-craft-card" style="margin-bottom:14px;">
+                <img src="./assets/craft_slice.jpg" alt="四、手切り">
+                <div class="tri-craft-head">
+                  <span>四、手切り</span>
+                  <strong>駅の厨房で丁寧に包丁を入れ、八角の折へ隙間なく重ねる</strong>
+                </div>
+                <p class="tri-p">
+                  焼き上がった穴子を駅の厨房で職人が一切れずつ包丁で切り分け、八角の折へ手作業で重ねます。隅々まで向きを揃え、最後の一口まで変わらぬ食感をお届けします。
+                </p>
+              </div>
+            </div>
+
+            <div style="padding:12px; border:1px solid rgba(197,160,89,0.3); background:rgba(197,160,89,0.05);">
+              <span class="tri-kicker">SETOUCHI HERITAGE</span>
+              <strong style="display:block; font-size:12.5px; color:var(--ivory); margin-bottom:5px; line-height:1.5;">
+                穏やかな瀬戸内が育んだ、<br>広島の「あなご文化」を次世代に。
+              </strong>
+              <p class="tri-p" style="font-size:10px; line-height:1.7;">
+                1970年代の山陽新幹線広島乗り入れとともに誕生した当社のあなご駅弁。半世紀にわたり受け継いだ技に安住することなく、火入れや出汁の引き方を日々磨き続け、広島の穴子文化を次の世代へ手渡してまいります。
+              </p>
+            </div>
+          </div>
+
+          <!-- INSIDE RIGHT (97mm): Oshinagaki & 3-Step Tasting -->
+          <div class="tri-panel tri-inside-lacquer">
+            <span class="fold-tag">中面・右（97mm）</span>
+            <div>
+              <span class="tri-kicker">OSHINAGAKI &amp; TASTING</span>
+              <h3 class="tri-h3">お品書きと、三つの順序</h3>
+
+              <div style="position:relative; margin-bottom:10px; border:1px solid rgba(197,160,89,0.35);">
+                <img src="./assets/oshinagaki_open_box.jpg" alt="八角の折 お品書き" style="width:100%; height:164px; object-fit:cover; display:block;">
+              </div>
+
+              <div style="display:grid; gap:6px; font-size:10px; line-height:1.55; color:#dfd8ca;">
+                <div><strong style="color:var(--gold-bright);">一、二度焼き活（かつ）あなご</strong> ── 白焼き・蒸し・秘伝ダレ二度焼きのふっくら香ばしい穴子。<span style="display:block; font-size:8.6px; color:#e5c391;">※目視確認を行っておりますが、性質上まれに小骨が残る場合がございます。お召し上がりの際はご注意ください。</span></div>
+                <div><strong style="color:var(--gold-bright);">二、あなご出汁炊きご飯</strong> ── 焼き穴子の香ばしさを下から支える特製出汁ご飯。</div>
+                <div><strong style="color:var(--gold-bright);">三、別添・秘伝の追いダレ</strong> ── 途中で回しかけてコクと艶の変化を愉しむ自家製ダレ。</div>
+                <div><strong style="color:var(--gold-bright);">四、奈良漬 ／ 五、生姜甘酢漬</strong> ── 芳醇な酒粕の歯ごたえと甘酢の清涼感が際立つ箸休め。</div>
+              </div>
+            </div>
+
+            <div style="border-top:1px solid var(--gold-line); padding-top:10px;">
+              <div style="font-size:11.5px; font-weight:600; color:var(--gold-bright); margin-bottom:7px; text-align:center; letter-spacing:0.08em;">
+                一折を味わい尽くす、三つの順序
+              </div>
+              <div style="display:grid; gap:6px; font-size:9.8px; line-height:1.55; color:#dcd5c7;">
+                <div style="padding:5px 8px; background:rgba(255,255,255,0.03); border-left:2px solid var(--gold);">
+                  <strong style="color:var(--ivory);">其の一｜最初はタレをかけずに一口</strong><br>
+                  白焼き・蒸し・二度焼きならではの食感と出汁ご飯の甘みが際立ちます。
+                </div>
+                <div style="padding:5px 8px; background:rgba(255,255,255,0.03); border-left:2px solid var(--gold);">
+                  <strong style="color:var(--ivory);">其の二｜中盤から「追いダレ」をひと回し</strong><br>
+                  小瓶の秘伝ダレをかけると深いコクが重なり、後半の味わいが一変します。
+                </div>
+                <div style="padding:5px 8px; background:rgba(255,255,255,0.03); border-left:2px solid var(--gold);">
+                  <strong style="color:var(--ivory);">其の三｜奈良漬と生姜で余韻を整える</strong><br>
+                  合間に箸休めを挟むことで、最後の一粒まで飽きずに堪能できます。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:44px; display:flex; justify-content:center; gap:16px; flex-wrap:wrap;">
+        <button class="cta-outline" style="background:transparent; cursor:pointer; font-family:inherit;" onclick="switchMode('card')">← QRカード（表裏）を見る</button>
+        <button class="cta-outline" style="background:transparent; cursor:pointer; font-family:inherit;" onclick="switchMode('lp')">LP本編へ戻る</button>
       </div>
     </div>
   </section>
@@ -1754,19 +2214,32 @@
         if (c) c.classList.add('hidden');
       }, 900);
 
-      const qrContainer = document.getElementById('real-qrcode');
-      if (qrContainer && window.QRCode) {
+      if (window.QRCode) {
         const targetUrl = window.location.href.startsWith('http')
           ? window.location.href.split('#')[0]
           : 'https://shenyexiaoti-gif.github.io/katsu-anagomeshi-lp/';
-        new QRCode(qrContainer, {
-          text: targetUrl,
-          width: 94,
-          height: 94,
-          colorDark: '#111111',
-          colorLight: '#ffffff',
-          correctLevel: QRCode.CorrectLevel.M
-        });
+        const qrContainer = document.getElementById('real-qrcode');
+        if (qrContainer) {
+          new QRCode(qrContainer, {
+            text: targetUrl,
+            width: 94,
+            height: 94,
+            colorDark: '#111111',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        }
+        const pamphQr = document.getElementById('pamphlet-qrcode');
+        if (pamphQr) {
+          new QRCode(pamphQr, {
+            text: targetUrl,
+            width: 68,
+            height: 68,
+            colorDark: '#111111',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        }
       }
     });
 
@@ -1933,20 +2406,25 @@
       document.querySelectorAll('.oshi-card').forEach((c, i) => c.classList.toggle('active', i === idx));
     }
 
-    // 5. Switch LP / QR Card Showcase
+    // 5. Switch LP / QR Card / A4 Tri-Fold Pamphlet Showcase
     let currentMode = 'lp';
     function switchMode(mode) {
       currentMode = mode;
       document.getElementById('lp-main').style.display = (mode === 'lp') ? 'block' : 'none';
       document.getElementById('card-showcase').style.display = (mode === 'card') ? 'block' : 'none';
+      document.getElementById('pamphlet-showcase').style.display = (mode === 'pamphlet') ? 'block' : 'none';
       document.getElementById('lp-anchors').style.display = (mode === 'lp' && window.innerWidth > 820) ? 'flex' : 'none';
-      const btn = document.getElementById('mode-toggle-btn');
-      btn.textContent = (mode === 'lp') ? 'QRカード設計図' : 'LP本編へ戻る';
-      btn.classList.toggle('active', mode === 'card');
+      const cardBtn = document.getElementById('mode-card-btn');
+      const pamphBtn = document.getElementById('mode-pamphlet-btn');
+      if (cardBtn) {
+        cardBtn.textContent = (mode === 'card') ? 'LP本編へ戻る' : 'QRカード（表裏）';
+        cardBtn.classList.toggle('active', mode === 'card');
+      }
+      if (pamphBtn) {
+        pamphBtn.textContent = (mode === 'pamphlet') ? 'LP本編へ戻る' : 'A4三つ折りパンフ';
+        pamphBtn.classList.toggle('active', mode === 'pamphlet');
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-    function toggleCardView() {
-      switchMode(currentMode === 'lp' ? 'card' : 'lp');
     }
 
     // 6. Language Toggle
