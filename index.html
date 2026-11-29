@@ -1419,7 +1419,7 @@
     }
 
     @media (max-width: 820px) {
-      .nav-links { display: none; }
+      .nav-links, .desktop-header-btn { display: none; }
       .site-header { padding: 9px 12px; }
       .brand-logo-img { height: 38px; }
       .brand-corp-name { font-size: 10px; }
@@ -1481,15 +1481,15 @@
         <span id="sound-label">焼き音 OFF</span>
       </button>
 
-      <button class="pill-btn" id="mode-card-btn" onclick="switchMode(currentMode === 'card' ? 'lp' : 'card')">
+      <button class="pill-btn desktop-header-btn" id="mode-card-btn" onclick="switchMode(currentMode === 'card' ? 'lp' : 'card')">
         QRカード（表裏）
       </button>
 
-      <button class="pill-btn" id="mode-pamphlet-btn" onclick="switchMode(currentMode === 'pamphlet' ? 'lp' : 'pamphlet')">
+      <button class="pill-btn desktop-header-btn" id="mode-pamphlet-btn" onclick="switchMode(currentMode === 'pamphlet' ? 'lp' : 'pamphlet')">
         A4三つ折りパンフ
       </button>
 
-      <button class="pill-btn" onclick="toggleLanguage()">JP/EN</button>
+      <button class="pill-btn desktop-header-btn" onclick="toggleLanguage()">JP/EN</button>
     </div>
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
