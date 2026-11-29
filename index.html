@@ -256,6 +256,16 @@
       object-fit: cover;
       object-position: center 60%;
     }
+    /* Director-Spec Natural Rectangular Edge Vignette (Zero Keyhole, Zero Roaster Edge Visibility) */
+    .hero-video-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(to right, #050506 0%, rgba(5,5,6,0.55) 6%, transparent 16%, transparent 84%, rgba(5,5,6,0.55) 94%, #050506 100%),
+        linear-gradient(to top, #050506 0%, rgba(5,5,6,0.45) 7%, transparent 18%);
+    }
     .hero-overlay {
       position: absolute;
       inset: 0;
@@ -1456,7 +1466,7 @@
     <div class="header-actions">
       <nav class="nav-links" id="lp-anchors">
         <a href="#roast-live">十五秒映像</a>
-        <a href="#craft">四つの手仕事</a>
+        <a href="#craft">七つの手仕事</a>
         <a href="#oshinagaki">お品書き</a>
         <a href="#culture">穴子文化</a>
         <a href="#philosophy">企業理念</a>
@@ -1605,7 +1615,7 @@
           <!-- Individual Stage Comparison Clips -->
           <div class="roast-cinema-grid">
             <div class="cinema-card">
-              <video id="vid-suyaki" class="vp-video" data-src="./assets/step1_suyaki.mp4" poster="./assets/grill_closeup.webp" muted loop playsinline preload="none"></video>
+              <video id="vid-suyaki" class="vp-video" data-src="./assets/step1_suyaki.mp4" poster="./assets/craft_suyaki.webp" muted loop playsinline preload="none"></video>
               <div class="cinema-bar">
                 <div>
                   <strong>一度目｜白焼き（素焼き）</strong>
@@ -1628,60 +1638,106 @@
           </div>
         </div>
 
-        <!-- 4 Craft Pillars -->
+        <!-- 7 Craft Pillars (Complete Authentic Kitchen Flow) -->
         <div id="craft" style="padding-top: 20px;">
           <div class="reveal">
-            <span class="sec-kicker">CHAPTER I — FOUR PILLARS OF CRAFT</span>
-            <h2 class="sec-title">一折を支える、四つの手仕事</h2>
+            <span class="sec-kicker">CHAPTER I — SEVEN PILLARS OF CRAFT</span>
+            <h2 class="sec-title">一折を支える、七つの手仕事</h2>
             <div class="gold-rule"></div>
           </div>
 
+          <!-- 1. 活〆 (m6b Sumi-e Basket of Live Conger Eels) -->
           <div class="craft-row reveal">
             <div class="craft-photo">
-              <img src="./assets/craft_fillets.webp" alt="活〆穴子の焼き上がり" loading="lazy" decoding="async">
+              <img src="./assets/craft_katsu_sumie.webp" alt="魚籠に絡む活あなごの墨絵" loading="lazy" decoding="async">
             </div>
             <div>
               <div class="craft-header">
                 <div class="craft-vertical-num">一、活〆</div>
                 <h3 class="craft-h3">直火の焼きに耐えうる、<br>活〆（かつじめ）穴子の身の締まり。</h3>
               </div>
-              <p class="craft-p">「活（かつ）あなごめし」の名は、鮮度を保った活〆の穴子を用いることに由来します。煮るのではなく直火で焼き上げるため、火を通しても身が縮まず、弾力と澄んだ脂が残る個体だけを見極めて仕入れています。</p>
+              <p class="craft-p">「活（かつ）あなごめし」の名は、鮮度を保った活〆の穴子を用いることに由来します。魚籠（びく）の中で力強く身をくねらせる瀬戸内の穴子のように、直火を通しても身が縮まず、弾力と澄んだ脂が残る個体だけを見極めて仕入れています。</p>
             </div>
           </div>
 
+          <!-- 2. 串打ち (9078 Daily Morning Skewering in Kitchen) -->
           <div class="craft-row reveal">
             <div class="craft-photo">
-              <img src="./assets/grill_closeup.webp" alt="白焼き・蒸し・秘伝ダレの二度焼き" loading="lazy" decoding="async">
+              <img src="./assets/craft_kushiuchi.webp" alt="毎日厨房で行う活〆穴子の串打ち" loading="lazy" decoding="async">
             </div>
             <div>
               <div class="craft-header">
-                <div class="craft-vertical-num">二、二度焼</div>
-                <h3 class="craft-h3">白焼きの後に「蒸し」を入れ、<br>秘伝のタレでふっくら香ばしく二度焼く。</h3>
+                <div class="craft-vertical-num">二、串打ち</div>
+                <h3 class="craft-h3">毎朝、弁当工房の厨房で<br>一本ずつ金串を打つ。</h3>
               </div>
-              <p class="craft-p">最初はタレを付けずに白焼きにし、皮目の臭みと余分な脂を落とします。そこに蒸しの工程を入れることで、穴子の身がふっくらと柔らかく仕上がります。仕上げの二度焼きで秘伝のタレを纏わせ、香ばしい焦げ目と照りを引き出しています。</p>
+              <p class="craft-p">開いた活〆穴子は金網に載せるのではなく、毎朝職人が厨房で一本ずつ金串を打ちます。身の厚みや脂の乗りを指先で確かめながら等間隔に串を通すことで、火にかけた際の反りや身崩れを防ぎ、隅々まで均一に熱を届けます。</p>
             </div>
           </div>
 
+          <!-- 3. 白焼き (9054 White-Grilling on Skewers over Glowing Bars) -->
+          <div class="craft-row reveal">
+            <div class="craft-photo">
+              <img src="./assets/craft_suyaki.webp" alt="赤熱の火床で行う串打ち穴子の白焼き" loading="lazy" decoding="async">
+            </div>
+            <div>
+              <div class="craft-header">
+                <div class="craft-vertical-num">三、白焼き</div>
+                <h3 class="craft-h3">タレを付けずにまず白焼きし、<br>皮目の香りと旨みを引き締める。</h3>
+              </div>
+              <p class="craft-p">串打ちした穴子を赤熱の火床へ渡し、最初はタレを付けずに白焼き（素焼き）にします。余分な脂と皮目の臭みを落としながら白身の旨みを内側に閉じ込め、直後の「蒸し」でふっくらと膨らむ土台を作ります。</p>
+            </div>
+          </div>
+
+          <!-- 4. 蒸し・タレ付け (2397 Ladling Secret Tare onto Steamed Skewered Anago) -->
+          <div class="craft-row reveal">
+            <div class="craft-photo">
+              <img src="./assets/craft_tare_dip.webp" alt="蒸し上げた串打ち穴子への秘伝ダレ付け" loading="lazy" decoding="async">
+            </div>
+            <div>
+              <div class="craft-header">
+                <div class="craft-vertical-num">四、秘伝ダレ</div>
+                <h3 class="craft-h3">「蒸し」でふっくらと仕立てた身へ、<br>秘伝のタレをたっぷりと纏わせる。</h3>
+              </div>
+              <p class="craft-p">白焼きの後に「蒸し」の工程を入れることで、穴子の身は驚くほどふっくらと柔らかく仕上がります。蒸し上がったばかりの熱々の串へ自家製の秘伝ダレをお玉でたっぷりと回しかけ、繊維の奥までコクと香りを染み込ませます。</p>
+            </div>
+          </div>
+
+          <!-- 5. 二度焼 (IMG_1020 Golden-Amber Double-Grilled Finish) -->
+          <div class="craft-row reveal">
+            <div class="craft-photo">
+              <img src="./assets/craft_fillets.webp" alt="秘伝のタレで香ばしく焼き上げた二度焼き穴子" loading="lazy" decoding="async">
+            </div>
+            <div>
+              <div class="craft-header">
+                <div class="craft-vertical-num">五、二度焼</div>
+                <h3 class="craft-h3">再び火床で香ばしく焼き上げ、<br>黄金色の照りと香りを引き出す。</h3>
+              </div>
+              <p class="craft-p">秘伝のタレを纏わせた穴子をもう一度直火にかけ、表面のタレを焦がさぬよう見極めながら二度焼きします。外は香ばしく、中は蒸し工程ならではのふっくらとした食感が残る黄金色の一本へと焼き上がります。</p>
+            </div>
+          </div>
+
+          <!-- 6. 出汁飯 -->
           <div class="craft-row reveal">
             <div class="craft-photo">
               <img src="./assets/craft_rice.webp" alt="あなご出汁で炊き上げたご飯" loading="lazy" decoding="async">
             </div>
             <div>
               <div class="craft-header">
-                <div class="craft-vertical-num">三、出汁飯</div>
+                <div class="craft-vertical-num">六、出汁飯</div>
                 <h3 class="craft-h3">冷めても風味がふわりと広がる、<br>あなご出汁炊きご飯。</h3>
               </div>
               <p class="craft-p">焼き穴子の下に敷き詰めているのは、あなごのだし汁で炊き上げたご飯です。新幹線の座席など、購入から少し時間が経って召し上がる場面を見据え、冷めても一粒ずつから穴子の旨みが立つ水加減で炊いています。</p>
             </div>
           </div>
 
+          <!-- 7. 手切り -->
           <div class="craft-row reveal">
             <div class="craft-photo">
               <img src="./assets/craft_slice.webp" alt="広島駅厨房での手切りと八角の折への盛り付け" loading="lazy" decoding="async">
             </div>
             <div>
               <div class="craft-header">
-                <div class="craft-vertical-num">四、手切り</div>
+                <div class="craft-vertical-num">七、手切り</div>
                 <h3 class="craft-h3">駅の厨房で丁寧に包丁を入れ、<br>八角の折へ隙間なく重ねる。</h3>
               </div>
               <p class="craft-p">焼き上がった長尺の穴子を、広島駅構内の厨房で職人が一切れずつ包丁で切り分け、八角の折へ手作業で重ねます。折箱の隅々まで行き渡るよう向きを揃え、最後の一口まで変わらぬ食感をお届けします。</p>
@@ -2071,80 +2127,93 @@
 
       <!-- SHEET 2: INSIDE 3-PANEL SPREAD (100mm | 100mm | 97mm) -->
       <div class="sheet-label-bar" style="margin-top:48px;">
-        <strong>【ウラ面（中面3面パノラマ）】左：手仕事①②（100mm）｜ 中央：手仕事③④＆穴子文化（100mm）｜ 右：お品書き＆三つの順序（97mm）</strong>
+        <strong>【ウラ面（中面3面パノラマ）】左：活〆・串打ち・白焼き（100mm）｜ 中央：秘伝ダレ二度焼き・出汁飯・手切り（100mm）｜ 右：お品書き＆三つの順序（97mm）</strong>
         <span>全開時に左から右へ読み進める見開き構成</span>
       </div>
       <div class="trifold-scroll">
         <div class="trifold-sheet inside">
-          <!-- INSIDE LEFT (100mm): Craft 1 & 2 -->
+          <!-- INSIDE LEFT (100mm): Craft 1 (Sumie), 2 (Skewering), 3 (Suyaki) -->
           <div class="tri-panel tri-inside-dark">
             <span class="fold-tag">中面・左（100mm）</span>
             <div>
-              <span class="tri-kicker">FOUR PILLARS OF CRAFT</span>
-              <h3 class="tri-h3">一折を支える、四つの手仕事</h3>
-              <p class="tri-p" style="margin-bottom:12px;">
-                金のゴム紐を外し、八角の折を開けた瞬間に立ちのぼる香ばしさ。その背景にある四つの工程をご紹介します。
-              </p>
+              <span class="tri-kicker">AUTHENTIC KITCHEN CRAFT</span>
+              <h3 class="tri-h3" style="margin-bottom:6px;">一折を支える、厨房の手仕事</h3>
 
-              <div class="tri-craft-card" style="margin-bottom:14px;">
-                <img src="./assets/craft_fillets.webp" alt="一、活〆穴子" loading="lazy" decoding="async">
+              <div class="tri-craft-card" style="padding-top:7px; margin-bottom:9px;">
+                <img src="./assets/craft_katsu_sumie.webp" alt="一、活〆穴子" loading="lazy" decoding="async" style="height:86px; margin-bottom:5px;">
                 <div class="tri-craft-head">
                   <span>一、活〆</span>
-                  <strong>直火の焼きに耐えうる、活〆穴子の身の締まり</strong>
+                  <strong>直火に耐えうる、活〆穴子の身の締まり</strong>
                 </div>
-                <p class="tri-p">
-                  「活（かつ）あなごめし」の名は、鮮度を保った活〆の穴子を用いることに由来します。直火で焼いても身が縮まず、弾力と澄んだ脂が残る個体だけを見極めて仕入れています。
+                <p class="tri-p" style="font-size:9.8px; line-height:1.55;">
+                  鮮度を保った活〆の穴子を用い、直火を通しても身が縮まず弾力と澄んだ脂が残る個体を見極めます。
                 </p>
               </div>
 
-              <div class="tri-craft-card">
-                <img src="./assets/hero_poster_fast.webp" alt="二、二度焼" loading="lazy" decoding="async">
+              <div class="tri-craft-card" style="padding-top:7px; margin-bottom:9px;">
+                <img src="./assets/craft_kushiuchi.webp" alt="二、串打ち" loading="lazy" decoding="async" style="height:86px; margin-bottom:5px;">
                 <div class="tri-craft-head">
-                  <span>二、二度焼</span>
-                  <strong>白焼きの後に「蒸し」を入れ、秘伝のタレで二度焼く</strong>
+                  <span>二、串打ち</span>
+                  <strong>毎朝、厨房で一本ずつ金串を打つ</strong>
                 </div>
-                <div class="tri-step-flow" style="white-space:nowrap;">① 白焼き（素焼き） ─▶ ② 蒸し（ふっくら） ─▶ ③ 秘伝ダレ二度焼き</div>
-                <p class="tri-p">
-                  最初は白焼きにして余分な脂を落とし、そこに「蒸し」の工程を入れることで身をふっくらと柔らかく仕立てます。仕上げの二度焼きで秘伝のタレを纏わせ、香ばしい照りを引き出します。
+                <p class="tri-p" style="font-size:9.8px; line-height:1.55;">
+                  金網は使わず、毎朝職人が身の厚みを確かめながら金串を打ち、反りや崩れを防いで均一に火を通します。
+                </p>
+              </div>
+
+              <div class="tri-craft-card" style="padding-top:7px;">
+                <img src="./assets/craft_suyaki.webp" alt="三、白焼き" loading="lazy" decoding="async" style="height:86px; margin-bottom:5px;">
+                <div class="tri-craft-head">
+                  <span>三、白焼き</span>
+                  <strong>赤熱の火床で余分な脂を落とし旨みを締める</strong>
+                </div>
+                <p class="tri-p" style="font-size:9.8px; line-height:1.55;">
+                  最初はタレを付けずに白焼きし、直後の「蒸し」でふっくら膨らむ土台を作ります。
                 </p>
               </div>
             </div>
           </div>
 
-          <!-- INSIDE CENTER (100mm): Craft 3 & 4 + Setouchi Culture -->
+          <!-- INSIDE CENTER (100mm): Craft 4/5 (Steaming + Tare Dip + Double Roast), 6/7 (Dashi Rice & Slicing), Setouchi Culture -->
           <div class="tri-panel tri-inside-dark">
             <span class="fold-tag">中面・中央（100mm）</span>
             <div>
-              <div class="tri-craft-card" style="border-top:none; padding-top:0; margin-bottom:14px;">
-                <img src="./assets/craft_rice.webp" alt="三、出汁飯" loading="lazy" decoding="async">
-                <div class="tri-craft-head">
-                  <span>三、出汁飯</span>
-                  <strong>冷めても風味がふわりと広がる、あなご出汁炊きご飯</strong>
+              <div class="tri-craft-card" style="border-top:none; padding-top:0; margin-bottom:9px;">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:5px;">
+                  <img src="./assets/craft_tare_dip.webp" alt="蒸し後の秘伝ダレ付け" loading="lazy" decoding="async" style="height:88px; margin-bottom:0;">
+                  <img src="./assets/craft_fillets.webp" alt="二度焼き上がり" loading="lazy" decoding="async" style="height:88px; margin-bottom:0;">
                 </div>
-                <p class="tri-p">
-                  焼き穴子の下に敷き詰めているのは、あなごのだし汁で炊き上げたご飯です。新幹線の車内など少し時間が経って召し上がる場面を見据え、冷めても旨みが立つ水加減で炊いています。
+                <div class="tri-craft-head">
+                  <span>四・五、秘伝ダレ二度焼</span>
+                  <strong>蒸し上げた身へ秘伝ダレを纏わせ香ばしく焼く</strong>
+                </div>
+                <p class="tri-p" style="font-size:9.8px; line-height:1.55;">
+                  蒸し工程でふっくら柔らかく仕立てた串へ秘伝のタレをたっぷりと回しかけ、仕上げの二度焼きで黄金色の照りを引き出します。
                 </p>
               </div>
 
-              <div class="tri-craft-card" style="margin-bottom:14px;">
-                <img src="./assets/craft_slice.webp" alt="四、手切り" loading="lazy" decoding="async">
-                <div class="tri-craft-head">
-                  <span>四、手切り</span>
-                  <strong>駅の厨房で丁寧に包丁を入れ、八角の折へ隙間なく重ねる</strong>
+              <div class="tri-craft-card" style="padding-top:7px; margin-bottom:9px;">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:5px;">
+                  <img src="./assets/craft_rice.webp" alt="あなご出汁飯" loading="lazy" decoding="async" style="height:84px; margin-bottom:0;">
+                  <img src="./assets/craft_slice.webp" alt="手切り盛り付け" loading="lazy" decoding="async" style="height:84px; margin-bottom:0;">
                 </div>
-                <p class="tri-p">
-                  焼き上がった穴子を駅の厨房で職人が一切れずつ包丁で切り分け、八角の折へ手作業で重ねます。隅々まで向きを揃え、最後の一口まで変わらぬ食感をお届けします。
+                <div class="tri-craft-head">
+                  <span>六・七、出汁飯と手切り</span>
+                  <strong>あなご出汁ご飯と、駅の厨房での丁寧な手切り</strong>
+                </div>
+                <p class="tri-p" style="font-size:9.8px; line-height:1.55;">
+                  冷めても風味が広がるあなご出汁炊きご飯の上へ、駅の厨房で丁寧に包丁を入れた焼き穴子を八角の折へ隙間なく重ねます。
                 </p>
               </div>
             </div>
 
-            <div style="padding:12px; border:1px solid rgba(197,160,89,0.3); background:rgba(197,160,89,0.05);">
+            <div style="padding:10px 12px; border:1px solid rgba(197,160,89,0.3); background:rgba(197,160,89,0.05);">
               <span class="tri-kicker">SETOUCHI HERITAGE</span>
-              <strong style="display:block; font-size:12.5px; color:var(--ivory); margin-bottom:5px; line-height:1.5;">
+              <strong style="display:block; font-size:12px; color:var(--ivory); margin-bottom:4px; line-height:1.45;">
                 穏やかな瀬戸内が育んだ、<br>広島の「あなご文化」を次世代に。
               </strong>
-              <p class="tri-p" style="font-size:10px; line-height:1.7;">
-                1970年代の山陽新幹線広島乗り入れとともに誕生した当社のあなご駅弁。半世紀にわたり受け継いだ技に安住することなく、火入れや出汁の引き方を日々磨き続け、広島の穴子文化を次の世代へ手渡してまいります。
+              <p class="tri-p" style="font-size:9.6px; line-height:1.6;">
+                1970年代の山陽新幹線広島乗り入れとともに誕生した当社のあなご駅弁。半世紀にわたり受け継いだ技を日々磨き続け、広島の穴子文化を次の世代へ手渡してまいります。
               </p>
             </div>
           </div>
