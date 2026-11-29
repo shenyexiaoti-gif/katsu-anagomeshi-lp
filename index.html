@@ -710,7 +710,8 @@
       background: #060607;
       overflow: hidden;
     }
-    .cinema-card video {
+    .cinema-card video,
+    .cinema-card img {
       width: 100%;
       height: 340px;
       object-fit: cover;
@@ -1612,16 +1613,15 @@
             </div>
           </div>
 
-          <!-- Individual Stage Comparison Clips -->
+          <!-- Individual Stage Comparison (1st: Suyaki Still Photo / 2nd: Tare Roast Live Clip) -->
           <div class="roast-cinema-grid">
             <div class="cinema-card">
-              <video id="vid-suyaki" class="vp-video" data-src="./assets/step1_suyaki.mp4" poster="./assets/craft_suyaki.webp" muted loop playsinline preload="none"></video>
+              <img src="./assets/craft_suyaki.webp" alt="一度目｜白焼き（素焼き）" loading="lazy" decoding="async">
               <div class="cinema-bar">
                 <div>
                   <strong>一度目｜白焼き（素焼き）</strong>
                   <span>余分な脂を落とし、続く「蒸し」でふっくら仕上げる土台を作る</span>
                 </div>
-                <button class="clip-audio-btn" id="btn-vid-suyaki" onclick="toggleClipAudio('vid-suyaki', 'btn-vid-suyaki')">🔊 焼き音を聴く</button>
               </div>
             </div>
 
