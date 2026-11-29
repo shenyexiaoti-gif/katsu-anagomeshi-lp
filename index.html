@@ -255,6 +255,10 @@
       height: 100%;
       object-fit: cover;
       object-position: center 60%;
+      transform: scale(0.9);
+      mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent),
+                  linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+      mask-composite: intersect;
     }
     /* Director-Spec Natural Rectangular Edge Vignette (Zero Keyhole, Zero Roaster Edge Visibility) */
     .hero-video-wrap::after {
@@ -710,7 +714,6 @@
       background: #060607;
       overflow: hidden;
     }
-    .cinema-card video,
     .cinema-card img {
       width: 100%;
       height: 340px;
@@ -1613,7 +1616,7 @@
             </div>
           </div>
 
-          <!-- Individual Stage Comparison (1st: Suyaki Still Photo / 2nd: Tare Roast Live Clip) -->
+          <!-- White-grilling and tare-grilling stills -->
           <div class="roast-cinema-grid">
             <div class="cinema-card">
               <img src="./assets/craft_suyaki.webp" alt="一度目｜白焼き（素焼き）" loading="lazy" decoding="async">
@@ -1626,13 +1629,12 @@
             </div>
 
             <div class="cinema-card">
-              <video id="vid-tare" class="vp-video" data-src="./assets/hero_grill_sizzle.mp4" poster="./assets/hero_poster_fast.webp" muted loop playsinline preload="none"></video>
+              <img src="./assets/tare_roast_2399.webp" alt="赤熱した火床で秘伝のタレをまとった金串打ちの穴子を焼く様子" loading="lazy" decoding="async">
               <div class="cinema-bar">
                 <div>
                   <strong>二度目｜秘伝のタレ焼き</strong>
                   <span>蒸し上げた穴子に秘伝のタレを纏わせ、赤熱の火床で香ばしく焼き上げる</span>
                 </div>
-                <button class="clip-audio-btn" id="btn-vid-tare" onclick="toggleClipAudio('vid-tare', 'btn-vid-tare')">🔊 焼き音を聴く</button>
               </div>
             </div>
           </div>
@@ -1757,7 +1759,7 @@
         <div class="oshinagaki-grid">
           <div class="box-stage">
             <div class="box-stage-inner">
-              <img src="./assets/oshinagaki_open_box.webp" alt="活あなごめし お品書きマップ" loading="lazy" decoding="async">
+              <img src="./assets/oshinagaki_open_box_hd.webp" alt="活あなごめし お品書きマップ" loading="lazy" decoding="async">
               <button class="map-pin active" style="top: 40%; left: 52%;" onclick="selectOshi(0)" aria-label="一、二度焼き活あなご">一</button>
               <button class="map-pin" style="top: 63%; left: 83%;" onclick="selectOshi(1)" aria-label="二、あなご出汁炊きご飯">二</button>
               <button class="map-pin" style="top: 68%; left: 21%;" onclick="selectOshi(2)" aria-label="三、別添・秘伝の追いダレ">三</button>
@@ -2196,6 +2198,7 @@
                 <p class="tri-p" style="font-size:9.8px; line-height:1.55;">
                   蒸し工程でふっくら柔らかく仕立てた串へ秘伝のタレをたっぷりと回しかけ、仕上げの二度焼きで黄金色の照りを引き出します。
                 </p>
+                <img src="./assets/tare_roast_2399.webp" alt="秘伝ダレをまとわせた穴子を火床で焼く様子" loading="lazy" decoding="async" style="height:116px; margin:8px 0 0;">
               </div>
 
               <div class="tri-craft-card" style="padding-top:7px; margin-bottom:9px;">
@@ -2232,7 +2235,7 @@
               <h3 class="tri-h3">お品書きと、三つの順序</h3>
 
               <div style="position:relative; margin-bottom:10px; border:1px solid rgba(197,160,89,0.35);">
-                <img src="./assets/oshinagaki_open_box.webp" alt="八角の折 お品書き" loading="lazy" decoding="async" style="width:100%; height:164px; object-fit:cover; display:block;">
+                <img src="./assets/oshinagaki_open_box_hd.webp" alt="八角の折 お品書き" loading="lazy" decoding="async" style="width:100%; height:205px; object-fit:cover; display:block;">
               </div>
 
               <div style="display:grid; gap:6px; font-size:10px; line-height:1.55; color:#dfd8ca;">
@@ -2432,16 +2435,9 @@
     }
 
     function muteAllVideos() {
-      ['hero-video', 'vid-cm15', 'vid-suyaki', 'vid-tare'].forEach(id => {
-        const v = document.getElementById(id);
-        if (v) v.muted = true;
-      });
-      ['btn-vid-suyaki', 'btn-vid-tare'].forEach(bid => {
-        const b = document.getElementById(bid);
-        if (b) {
-          b.classList.remove('playing');
-          b.textContent = '🔊 焼き音を聴く';
-        }
+      ['hero-video', 'vid-cm15'].forEach(id => {
+        const video = document.getElementById(id);
+        if (video) video.muted = true;
       });
       const cmBtn = document.getElementById('btn-vid-cm15');
       if (cmBtn) {
@@ -2493,29 +2489,6 @@
         }
         syncSoundUI(false);
       };
-    }
-
-    function toggleClipAudio(videoId, btnId) {
-      const vid = document.getElementById(videoId);
-      const btn = document.getElementById(btnId);
-      if (!vid || !btn) return;
-      if (vid.dataset.src && !vid.src) {
-        vid.src = vid.dataset.src;
-      }
-      const wasMuted = vid.muted;
-      muteAllVideos();
-      const cm = document.getElementById('vid-cm15');
-      if (cm && !cm.paused) cm.pause();
-      if (wasMuted) {
-        vid.muted = false;
-        vid.volume = 0.9;
-        vid.play().catch(() => {});
-        btn.classList.add('playing');
-        btn.textContent = '🔊 再生中（消音）';
-        syncSoundUI(true);
-      } else {
-        syncSoundUI(false);
-      }
     }
 
     // 4. Interactive Oshinagaki Pins
