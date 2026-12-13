@@ -1445,6 +1445,54 @@
       .box-stage { position: sticky; top: 58px; z-index: 25; }
       .philo-box { padding: 32px 22px; }
     }
+
+    #craft .craft-detail + .craft-detail { margin-top:24px; padding-top:22px; border-top:1px solid var(--gold-line); }
+    #craft .craft-h3 { display:flex; align-items:baseline; gap:12px; font-size:22px; margin:0 0 9px; letter-spacing:.09em; }
+    #craft .craft-h3 span { color:var(--gold-bright); font-size:18px; }
+    #craft .craft-photo img { height:auto; aspect-ratio:1.43; }
+    #craft .skewer img { object-position:center top; }
+    #craft .cut img { object-position:32% 29%; }
+    #oshinagaki .map-pin { translate:-50% -50%; padding:0; font:700 16px/1 Arial,sans-serif; }
+    #oshinagaki .oshi-badge { font:700 14px/1 Arial,sans-serif; }
+    #oshinagaki .oshi-card:focus-visible, #oshinagaki .map-pin:focus-visible { outline:2px solid #e7c680; outline-offset:3px; }
+    #oshi-caption { display:none; }
+    .epi-body h4 { font-size:clamp(15px,4.75vw,19px); }
+    .epi-body p { text-wrap:balance; }
+    .epi-card .epi-body:only-child { width:100%; flex:1 1 auto; }
+    .epi-body .beer-spec { display:block; font-size:13px; letter-spacing:.04em; color:var(--gold-bright); margin-top:12px; }
+    @media(max-width:820px) {
+      #oshi-caption { display:block; margin:12px auto 0; color:var(--gold-bright); font-size:15px; text-align:center; }
+      #oshinagaki .box-stage { position:relative; top:auto; width:min(100%,380px); margin:auto; }
+      #oshinagaki .oshinagaki-grid { gap:20px; }
+      #craft .craft-row { gap:22px; padding:32px 0; }
+      #craft .craft-h3 { font-size:20px; }
+      #craft .craft-p { font-size:15.5px; line-height:1.95; }
+    }
+
+    /* Trifold interior. Print dimensions follow the 100 / 100 / 97 mm folds. */
+    .book-panel { padding:30.81px 23.56px 27.19px; color:#f4efe6; font-family:"Shippori Mincho","Noto Serif JP",serif; text-align:left; }
+    .book-panel > * { flex:none; }
+    .book-head span { display:block; font:500 10.23px/1.35 "Noto Sans JP",sans-serif; letter-spacing:.16em; color:#dfb66c; }
+    .book-head h2 { font-size:17.90px; font-weight:600; line-height:1.4; letter-spacing:.035em; margin:3.62px 0 0; }
+    .book-panel h3 { font-size:14.83px; font-weight:700; color:#f8f2e7; line-height:1.4; margin:0 0 2.54px; letter-spacing:.055em; }
+    .book-panel h3 b { color:#e7c680; }
+    .book-panel p { margin:0; color:#eee7da; font-size:13.11px; font-weight:500; line-height:1.54; letter-spacing:.01em; text-align:left; line-break:strict; }
+    .book-work, .book-culture, .book-guide { border-top:0.80px solid rgba(202,168,100,.42); padding-top:6.89px; }
+    .book-panel:nth-child(2) .book-work:first-of-type { border:none; padding-top:0; }
+    .book-photo { margin:0; height:139.56px; }
+    .book-photo.cut { height:155.88px; }
+    .book-photo img { width:100%; height:100%; object-fit:cover; display:block; border:0.73px solid rgba(207,167,95,.38); }
+    .book-photo.cut img { object-position:32% 29%; }
+    .book-culture h2 { font-size:16.11px; margin-bottom:4.35px; }
+    .book-guide { padding-top:9.79px; }
+    .book-step { margin-top:9.06px; }
+    .book-step b { font-size:12.15px; margin-right:9.06px; border-right:0.91px solid #c5a059; padding-right:9.06px; }
+    .book-box { margin:0 auto; position:relative; width:224.75px; }
+    .book-box img { display:block; width:100%; height:auto; }
+    .book-box .book-pin, .book-item h3 b { display:inline-grid; place-items:center; width:19.21px; height:19.21px; border-radius:50%; font:700 13.43px/1 Arial,sans-serif; background:#e7c681; color:#191203; }
+    .book-box .book-pin { position:absolute; transform:translate(-50%,-50%); width:23.92px; height:23.92px; font-size:15.35px; color:#fff6da; border:1.30px solid #f2d494; background:#671d14; box-shadow:0 0.91px 5.07px #000b; }
+    .book-item h3 { display:flex; gap:7.98px; align-items:center; color:#f1d096; }
+    .book-panel .book-warning { border-top:0.73px solid rgba(202,168,100,.42); padding-top:6.16px; font:400 11.00px/1.53 "Noto Sans JP",sans-serif; color:#f1d6a0; }
   </style>
 </head>
 <body>
@@ -1517,7 +1565,7 @@
       </div>
 
       <div class="hero-stage">
-        <div class="v-rl hero-ruby-tag">広島名物 ［ かつあなごめし ］</div>
+        <div class="v-rl hero-ruby-tag">活（かつ）あなごめし</div>
 
         <div class="hero-calligraphy-wrap">
           <img src="./assets/lid_calligraphy_light.webp" alt="広島名物 活（かつ）あなごめし あじろや謹製" fetchpriority="high" decoding="async">
@@ -1558,11 +1606,11 @@
         <div class="gold-rule"></div>
 
         <div class="prose-center" data-lang="ja">
-          <p>この「活（かつ）あなごめし」は、インターネット通販では販売していません。広島駅のすぐ奥にある厨房で職人が穴子を焼き上げ、一折ずつ手で切り分けて、駅の売店へそのまま運んでいるからです。</p>
-          <p>蓋を開けたときに広がる秘伝ダレの香ばしさと、八角の折に隙間なく並んだ焼き穴子の照り。広島駅に降り立った方、そして広島駅から旅立つ方だけが味わえる一期一会の一折です。</p>
+          <p>広島駅の厨房で、熟練のスタッフが穴子を焼き上げ、手で切り分けて八角の折に重ねます。そのまま駅の売店へお届けする「活（かつ）あなごめし」は、広島駅でお求めいただける一折です。インターネット通販は行っておりません。</p>
+          <p>八角の折の蓋を開けると、目に飛び込んでくるのは、つややかな焼き穴子。まずは、ふわりと立ちのぼるタレの香ばしさをお楽しみください。</p>
         </div>
         <div class="prose-center" data-lang="en">
-          <p>We never sell "Katsu-Anagomeshi" via mail order. Right behind the concourse of Hiroshima Station, our chefs roast each fillet over glowing heat, slice it by hand, and deliver the boxes straight to our station counters.</p>
+          <p>We never sell "Katsu-Anagomeshi" via mail order. Right behind the concourse of Hiroshima Station, our experienced staff roast each fillet over glowing heat, slice it by hand, and deliver the boxes straight to our station counters.</p>
           <p>The savory glaze and warm aroma belong exclusively to travelers passing through Hiroshima Station.</p>
         </div>
 
@@ -1600,7 +1648,7 @@
           <h2 class="sec-title">音と炎で紐解く、「二度焼き」の十五秒</h2>
           <div class="gold-rule"></div>
           <p class="prose-center">
-            まずは白焼きで身の旨みを締め、そこに「蒸し」の工程を入れることで、ふっくらと柔らかく仕立てます。仕上げの二度焼きで秘伝のタレを纏わせ、香ばしく焼き上げる弁当工房「あじろや」の実写映像をお聴きください。
+            白焼きにした穴子を蒸してふっくらと仕上げ、秘伝のタレをかけて再び火にかけます。弁当工房「あじろや」での二度焼きを、タレが焼ける音とともにご覧ください。
           </p>
 
           <!-- Main 15.0s Brand CM (3s Hook + 5s Roast/Pump + 4s Reveal + 3s Stationary Rule) -->
@@ -1617,28 +1665,6 @@
             </div>
           </div>
 
-          <!-- White-grilling and tare-grilling stills -->
-          <div class="roast-cinema-grid">
-            <div class="cinema-card">
-              <img src="./assets/craft_suyaki.webp" alt="一度目｜白焼き（素焼き）" loading="lazy" decoding="async">
-              <div class="cinema-bar">
-                <div>
-                  <strong>一度目｜白焼き（素焼き）</strong>
-                  <span>余分な脂を落とし、続く「蒸し」でふっくら仕上げる土台を作る</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="cinema-card">
-              <img src="./assets/tare_roast_2399.webp" alt="赤熱した火床で秘伝のタレをまとった金串打ちの穴子を焼く様子" loading="lazy" decoding="async">
-              <div class="cinema-bar">
-                <div>
-                  <strong>二度目｜秘伝のタレ焼き</strong>
-                  <span>蒸し上げた穴子に秘伝のタレを纏わせ、赤熱の火床で香ばしく焼き上げる</span>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
 
         <!-- 7 Craft Pillars (Complete Authentic Kitchen Flow) -->
@@ -1649,101 +1675,63 @@
             <div class="gold-rule"></div>
           </div>
 
-          <!-- 1. 活〆 (m6b Sumi-e Basket of Live Conger Eels) -->
           <div class="craft-row reveal">
-            <div class="craft-photo">
-              <img src="./assets/craft_katsu_sumie.webp" alt="魚籠に絡む活あなごの墨絵" loading="lazy" decoding="async">
+            <div class="craft-photo skewer">
+              <img src="./assets/pamphlet_skewer_wide.webp" alt="開いた穴子に等間隔に通した金串" loading="lazy" decoding="async">
             </div>
             <div>
-              <div class="craft-header">
-                <div class="craft-vertical-num">一、活〆</div>
-                <h3 class="craft-h3">直火の焼きに耐えうる、<br>活〆（かつじめ）穴子の身の締まり。</h3>
+              <div class="craft-detail">
+                <h3 class="craft-h3"><span>一、</span>下ごしらえ</h3>
+                <p class="craft-p">穴子を開き、身の形を整えます。ここから、串打ち、白焼き、蒸しへと進みます。</p>
               </div>
-              <p class="craft-p">「活（かつ）あなごめし」の名は、鮮度を保った活〆の穴子を用いることに由来します。魚籠（びく）の中で力強く身をくねらせる瀬戸内の穴子のように、直火を通しても身が縮まず、弾力と澄んだ脂が残る個体だけを見極めて仕入れています。</p>
+              <div class="craft-detail">
+                <h3 class="craft-h3"><span>二、</span>串打ち</h3>
+                <p class="craft-p">毎朝、熟練のスタッフが穴子の身の厚みを確かめながら、一本ずつ金串を打ちます。身が反らず均一に火が通るよう、串の間隔をそろえます。</p>
+              </div>
             </div>
           </div>
 
-          <!-- 2. 串打ち (9078 Daily Morning Skewering in Kitchen) -->
           <div class="craft-row reveal">
-            <div class="craft-photo">
-              <img src="./assets/craft_kushiuchi.webp" alt="毎日厨房で行う活〆穴子の串打ち" loading="lazy" decoding="async">
+            <div class="craft-photo pour">
+              <img src="./assets/pamphlet_tare_pour.webp" alt="蒸し上げた穴子に秘伝のタレを回しかける様子" loading="lazy" decoding="async">
             </div>
             <div>
-              <div class="craft-header">
-                <div class="craft-vertical-num">二、串打ち</div>
-                <h3 class="craft-h3">毎朝、弁当工房の厨房で<br>一本ずつ金串を打つ。</h3>
+              <div class="craft-detail">
+                <h3 class="craft-h3"><span>三、</span>白焼き</h3>
+                <p class="craft-p">串を打った穴子を火床に並べ、まずはタレをつけずに焼きます。余分な脂が落ち、皮目が香ばしくなります。</p>
               </div>
-              <p class="craft-p">開いた活〆穴子は金網に載せるのではなく、毎朝職人が厨房で一本ずつ金串を打ちます。身の厚みや脂の乗りを指先で確かめながら等間隔に串を通すことで、火にかけた際の反りや身崩れを防ぎ、隅々まで均一に熱を届けます。</p>
+              <div class="craft-detail">
+                <h3 class="craft-h3"><span>四、</span>蒸しと秘伝のタレ</h3>
+                <p class="craft-p">白焼きにした穴子を蒸すと、身がふっくらとやわらかくなります。そこへ、穴子の骨から取った出汁を生かした秘伝のタレを、まんべんなく回しかけます。</p>
+              </div>
             </div>
           </div>
 
-          <!-- 3. 白焼き (9054 White-Grilling on Skewers over Glowing Bars) -->
           <div class="craft-row reveal">
-            <div class="craft-photo">
-              <img src="./assets/craft_suyaki.webp" alt="赤熱の火床で行う串打ち穴子の白焼き" loading="lazy" decoding="async">
+            <div class="craft-photo grill">
+              <img src="./assets/craft_fillets.webp" alt="二度焼きで照りが出た焼き穴子" loading="lazy" decoding="async">
             </div>
             <div>
-              <div class="craft-header">
-                <div class="craft-vertical-num">三、白焼き</div>
-                <h3 class="craft-h3">タレを付けずにまず白焼きし、<br>皮目の香りと旨みを引き締める。</h3>
+              <div class="craft-detail">
+                <h3 class="craft-h3"><span>五、</span>二度焼き</h3>
+                <p class="craft-p">タレをかけた穴子を、再び火床へ。表面に照りが出て、甘辛いタレの焼ける香りが立ちのぼります。皮目は香ばしく、身はふっくら。二度焼きならではの味わいです。</p>
               </div>
-              <p class="craft-p">串打ちした穴子を赤熱の火床へ渡し、最初はタレを付けずに白焼き（素焼き）にします。余分な脂と皮目の臭みを落としながら白身の旨みを内側に閉じ込め、直後の「蒸し」でふっくらと膨らむ土台を作ります。</p>
             </div>
           </div>
 
-          <!-- 4. 蒸し・タレ付け (2397 Ladling Secret Tare onto Steamed Skewered Anago) -->
           <div class="craft-row reveal">
-            <div class="craft-photo">
-              <img src="./assets/craft_tare_dip.webp" alt="蒸し上げた串打ち穴子への秘伝ダレ付け" loading="lazy" decoding="async">
+            <div class="craft-photo cut">
+              <img src="./assets/pamphlet_hand_cut.webp" alt="焼き穴子に包丁を入れ、一切れずつ切り分ける手元" loading="lazy" decoding="async">
             </div>
             <div>
-              <div class="craft-header">
-                <div class="craft-vertical-num">四、秘伝ダレ</div>
-                <h3 class="craft-h3">「蒸し」でふっくらと仕立てた身へ、<br>秘伝のタレをたっぷりと纏わせる。</h3>
+              <div class="craft-detail">
+                <h3 class="craft-h3"><span>六、</span>出汁飯</h3>
+                <p class="craft-p">穴子の出汁でふっくらと炊いたご飯を、八角の折に敷き詰めます。ひと粒ずつに染み込んだ出汁の旨みが、焼き穴子の香りを引き立てます。</p>
               </div>
-              <p class="craft-p">白焼きの後に「蒸し」の工程を入れることで、穴子の身は驚くほどふっくらと柔らかく仕上がります。蒸し上がったばかりの熱々の串へ自家製の秘伝ダレをお玉でたっぷりと回しかけ、繊維の奥までコクと香りを染み込ませます。</p>
-            </div>
-          </div>
-
-          <!-- 5. 二度焼 (IMG_1020 Golden-Amber Double-Grilled Finish) -->
-          <div class="craft-row reveal">
-            <div class="craft-photo">
-              <img src="./assets/craft_fillets.webp" alt="秘伝のタレで香ばしく焼き上げた二度焼き穴子" loading="lazy" decoding="async">
-            </div>
-            <div>
-              <div class="craft-header">
-                <div class="craft-vertical-num">五、二度焼</div>
-                <h3 class="craft-h3">再び火床で香ばしく焼き上げ、<br>黄金色の照りと香りを引き出す。</h3>
+              <div class="craft-detail">
+                <h3 class="craft-h3"><span>七、</span>手切り</h3>
+                <p class="craft-p">広島駅の厨房で、熟練のスタッフが焼き上がった穴子を一切れずつ包丁で切り分けます。八角の折の隅まで、出汁ご飯の上に手で重ねていきます。</p>
               </div>
-              <p class="craft-p">秘伝のタレを纏わせた穴子をもう一度直火にかけ、表面のタレを焦がさぬよう見極めながら二度焼きします。外は香ばしく、中は蒸し工程ならではのふっくらとした食感が残る黄金色の一本へと焼き上がります。</p>
-            </div>
-          </div>
-
-          <!-- 6. 出汁飯 -->
-          <div class="craft-row reveal">
-            <div class="craft-photo">
-              <img src="./assets/craft_rice.webp" alt="あなご出汁で炊き上げたご飯" loading="lazy" decoding="async">
-            </div>
-            <div>
-              <div class="craft-header">
-                <div class="craft-vertical-num">六、出汁飯</div>
-                <h3 class="craft-h3">冷めても風味がふわりと広がる、<br>あなご出汁炊きご飯。</h3>
-              </div>
-              <p class="craft-p">焼き穴子の下に敷き詰めているのは、あなごのだし汁で炊き上げたご飯です。新幹線の座席など、購入から少し時間が経って召し上がる場面を見据え、冷めても一粒ずつから穴子の旨みが立つ水加減で炊いています。</p>
-            </div>
-          </div>
-
-          <!-- 7. 手切り -->
-          <div class="craft-row reveal">
-            <div class="craft-photo">
-              <img src="./assets/craft_slice.webp" alt="広島駅厨房での手切りと八角の折への盛り付け" loading="lazy" decoding="async">
-            </div>
-            <div>
-              <div class="craft-header">
-                <div class="craft-vertical-num">七、手切り</div>
-                <h3 class="craft-h3">駅の厨房で丁寧に包丁を入れ、<br>八角の折へ隙間なく重ねる。</h3>
-              </div>
-              <p class="craft-p">焼き上がった長尺の穴子を、広島駅構内の厨房で職人が一切れずつ包丁で切り分け、八角の折へ手作業で重ねます。折箱の隅々まで行き渡るよう向きを揃え、最後の一口まで変わらぬ食感をお届けします。</p>
             </div>
           </div>
         </div>
@@ -1761,56 +1749,52 @@
           <div class="box-stage">
             <div class="box-stage-inner">
               <img src="./assets/oshinagaki_open_box_hd.webp" alt="活あなごめし お品書きマップ" loading="lazy" decoding="async">
-              <button class="map-pin active" style="top: 40%; left: 52%;" onclick="selectOshi(0)" aria-label="一、二度焼き活あなご">一</button>
-              <button class="map-pin" style="top: 63%; left: 83%;" onclick="selectOshi(1)" aria-label="二、あなご出汁炊きご飯">二</button>
-              <button class="map-pin" style="top: 68%; left: 21%;" onclick="selectOshi(2)" aria-label="三、別添・秘伝の追いダレ">三</button>
-              <button class="map-pin" style="top: 74%; left: 68%;" onclick="selectOshi(3)" aria-label="四、奈良漬">四</button>
-              <button class="map-pin" style="top: 71%; left: 42%;" onclick="selectOshi(4)" aria-label="五、生姜甘酢漬">五</button>
+              <button type="button" class="map-pin active" style="top:35%;left:51%" onclick="selectOshi(0)" aria-label="1、二度焼き活（かつ）あなご" aria-pressed="true" aria-controls="oshi-0">1</button>
+              <button type="button" class="map-pin" style="top:58%;left:85.5%" onclick="selectOshi(1)" aria-label="2、あなご出汁ご飯" aria-pressed="false" aria-controls="oshi-1">2</button>
+              <button type="button" class="map-pin" style="top:67%;left:19%" onclick="selectOshi(2)" aria-label="3、別添の追いダレ" aria-pressed="false" aria-controls="oshi-2">3</button>
+              <button type="button" class="map-pin" style="top:73%;left:52%" onclick="selectOshi(3)" aria-label="4、箸休め" aria-pressed="false" aria-controls="oshi-3">4</button>
             </div>
+            <div id="oshi-caption" aria-live="polite">1、二度焼き活（かつ）あなご</div>
           </div>
 
           <div class="oshinagaki-cards">
-            <div class="oshi-card active" onclick="selectOshi(0)">
-              <h4><span class="oshi-badge">一</span> 二度焼き活（かつ）あなご</h4>
-              <p>白焼きの後に蒸しを入れ、秘伝のタレで二度焼きした穴子です。噛むほどに香ばしい皮目の風味と、ふっくらとした白身の旨みが広がります。</p>
-              <p class="adjacent-note">※一尾ずつ調理・目視確認を行っておりますが、性質上まれに小骨が残る場合がございます。お召し上がりの際はご注意ください。</p>
+            <div id="oshi-0" class="oshi-card active" tabindex="0" role="button" aria-pressed="true" onclick="selectOshi(0)">
+              <h4><span class="oshi-badge">1</span>二度焼き活（かつ）あなご</h4>
+              <p>ふっくらと蒸した穴子に、穴子の骨から取った出汁を生かした秘伝のタレをかけて、もう一度火にかけます。香ばしい皮目と、やわらかな身をお楽しみください。</p>
+              <p class="adjacent-note">※目視で確認しておりますが、まれに小骨が残る場合がございます。お召し上がりの際はご注意ください。</p>
             </div>
-            <div class="oshi-card" onclick="selectOshi(1)">
-              <h4><span class="oshi-badge">二</span> あなご出汁炊きご飯</h4>
-              <p>あなごのだし汁を用いてふっくらと炊き上げたご飯です。焼き穴子の香ばしさを下から支えるよう、塩味と香りを抑えめに整えています。</p>
+            <div id="oshi-1" class="oshi-card" tabindex="0" role="button" aria-pressed="false" onclick="selectOshi(1)">
+              <h4><span class="oshi-badge">2</span>あなご出汁ご飯</h4>
+              <p>穴子の出汁でふっくらと炊き上げました。焼き穴子と一緒に頬張ると、出汁の旨みとお米の甘みが広がります。</p>
             </div>
-            <div class="oshi-card" onclick="selectOshi(2)">
-              <h4><span class="oshi-badge">三</span> 別添・秘伝の追いダレ</h4>
-              <p>甘辛くコクのある自家製ダレを小瓶に添えています。途中で回しかけることで、タレの艶と香りの変化を愉しめます。</p>
+            <div id="oshi-2" class="oshi-card" tabindex="0" role="button" aria-pressed="false" onclick="selectOshi(2)">
+              <h4><span class="oshi-badge">3</span>別添の追いダレ</h4>
+              <p>小瓶に添えた甘辛いタレです。穴子とご飯に少しずつかけて、コクが深まる味の変化をお楽しみください。</p>
             </div>
-            <div class="oshi-card" onclick="selectOshi(3)">
-              <h4><span class="oshi-badge">四</span> 奈良漬</h4>
-              <p>熟成した酒粕の芳醇な香りと歯ごたえが、香ばしい穴子の脂を引き立てる昔ながらの箸休めです。</p>
-            </div>
-            <div class="oshi-card" onclick="selectOshi(4)">
-              <h4><span class="oshi-badge">五</span> 生姜甘酢漬（ガリ）</h4>
-              <p>ほのかな甘みと酸味が口の中をさっぱりと整え、次の一口をまた新鮮な風味へと導きます。</p>
+            <div id="oshi-3" class="oshi-card" tabindex="0" role="button" aria-pressed="false" onclick="selectOshi(3)">
+              <h4><span class="oshi-badge">4</span>箸休め</h4>
+              <p>浅漬けの奈良漬と生姜の甘酢漬けを添えました。軽やかな歯ごたえと爽やかな酸味が、次のひと口を引き立てます。</p>
             </div>
           </div>
         </div>
 
         <div class="tasting-box">
-          <h3 style="margin:0; text-align:center; font-size:19px; font-weight:500; letter-spacing:0.12em;">一折を味わい尽くす、三つの順序</h3>
+          <h3 style="margin:0; text-align:center; font-size:19px; font-weight:500; letter-spacing:0.12em;">一折を味わう、三つの順序</h3>
           <div class="tasting-cols stagger-group">
             <div class="tasting-step stagger-item">
               <span>其の一</span>
-              <h5>最初はタレをかけずに一口</h5>
-              <p>小瓶のタレをかける前に、まずはそのままお召し上がりください。白焼き・蒸し・二度焼きならではのふっくらとした食感と、出汁ご飯の自然な甘みが際立ちます。</p>
+              <h5>まずはそのまま</h5>
+              <p>小瓶のタレをかける前に、穴子と出汁ご飯をひと口。皮目の香ばしさと、ふっくらとした身のやわらかさを味わってください。</p>
             </div>
             <div class="tasting-step stagger-item">
               <span>其の二</span>
-              <h5>中盤から「追いダレ」をひと回し</h5>
-              <p>半分ほど進んだところで、小瓶の秘伝ダレを穴子とご飯へ回しかけてみてください。深いコクが重なり、後半の味わいが一変します。</p>
+              <h5>追いダレをひと回し</h5>
+              <p>半分ほど召し上がったら、小瓶のタレを穴子とご飯に少しずつ。甘辛いタレがご飯に染みて、ひと口目とはまた違ったコクが広がります。</p>
             </div>
             <div class="tasting-step stagger-item">
               <span>其の三</span>
-              <h5>奈良漬と生姜で余韻を整える</h5>
-              <p>合間に奈良漬の歯ごたえと甘酢生姜の清涼感を挟むことで、最後の一粒まで飽きることなく堪能できます。</p>
+              <h5>合間に、箸休めを</h5>
+              <p>奈良漬をひと切れ、あるいは生姜の甘酢漬けをひと口。口の中がさっぱりしたところで、もう一度、焼き穴子の香りをお楽しみください。</p>
             </div>
           </div>
         </div>
@@ -1821,12 +1805,11 @@
     <section class="sec bg-sumi" id="culture">
       <div class="inner reveal">
         <span class="sec-kicker">CHAPTER II — SETOUCHI HERITAGE &amp; EVOLUTION</span>
-        <h2 class="sec-title">穏やかな瀬戸内が育んだ、<br>広島の「あなご文化」を次世代に。</h2>
+        <h2 class="sec-title">広島の「あなご文化」を次世代へ</h2>
         <div class="gold-rule"></div>
         <div class="prose-center">
-          <p>牡蠣筏（かきいかだ）が静かに浮かぶ瀬戸内海は、古くから豊かな漁場として知られ、漁師や料理人の手によって「あなごめし」の食文化が育まれてきました。広島を訪れる旅人や地域の方々にとって、穴子はハレの日の記憶と結びついた特別な味覚です。</p>
-          <p>広島駅弁当があなごの駅弁を手掛け始めたのは、山陽新幹線が広島へ乗り入れた1970年代のことです。以来およそ半世紀にわたり、柔らかく煮上げた「夫婦あなごめし」や「炙り煮あなごめし」、そして焼きの香ばしさを追求したこの「活（かつ）あなごめし」へと技を広げてまいりました。</p>
-          <p>伝統とは、過去の形をただ保存することではありません。海の環境やお客様の暮らしと向き合いながら、火入れの温度や出汁の引き方を日々見直し、さらなる工夫を重ねること。先達から受け継いだ広島の穴子文化を、次の世代へより豊かな形で手渡してまいります。</p>
+          <p>焼けば皮目が香ばしく、煮れば身がほろりとほどける。広島駅では、そんな穴子のさまざまな味わいを駅弁でお楽しみいただけます。</p>
+          <p>旅の途中で開いた一折が、いつか広島を思い出すきっかけになりますように。広島駅弁当は、駅を行き交う皆さまに、これからも広島のあなご文化を伝えていきます。</p>
         </div>
       </div>
     </section>
@@ -1865,28 +1848,22 @@
 
         <div class="epilogue-grid stagger-group">
           <div class="epi-card stagger-item">
-            <div class="epi-img contain">
-              <img src="./assets/craft_beer.webp" alt="活あなごめし専用クラフトビール" loading="lazy" decoding="async">
-            </div>
             <div class="epi-body">
               <div>
                 <span class="epi-tag">広島駅構内売店 ｜ 期間・数量限定醸造</span>
-                <h4>活（かつ）あなごめし専用クラフトビール</h4>
-                <p>活（かつ）あなごめしをよりおいしくお召し上がりいただけるよう、当社と広島のブルワリー（HIROSHIMA PEACE BEER）が共同開発した「和山椒香るベルジャンホワイト（アルコール分4.5%・350ml）」です。二度焼き穴子の香ばしさと甘辛ダレの余韻を引き立てる、期間・数量限定での特別なひと時をお愉しみください。</p>
+                <h4>活あなごめし専用ビール</h4>
+                <p>活あなごめしをよりおいしく召し上がっていただけるよう、当社と広島のブルワリー（HIROSHIMA PEACE BEER）が共同開発しました。和山椒が香るベルジャンホワイトです。<span class="beer-spec">アルコール分 4.5%　内容量 350ml</span></p>
               </div>
               <div class="epi-legal">※期間・数量限定販売のため、売切れの際はご容赦ください。<br>※20歳未満の方の飲酒は法律で禁じられています。妊娠中や授乳期の飲酒はお控えください。</div>
             </div>
           </div>
 
           <div class="epi-card stagger-item">
-            <div class="epi-img">
-              <img src="./assets/sibling_meoto.webp" alt="広島名物 夫婦（めおと）あなごめし" loading="lazy" decoding="async">
-            </div>
             <div class="epi-body">
               <div>
                 <span class="epi-tag">「焼」と「煮」の二つの系譜</span>
-                <h4>夫婦（めおと）あなごめし・炙り煮あなごめし</h4>
-                <p>直火で二度焼きする「活（かつ）あなごめし」に対し、二本の穴子をじっくり柔らかく炊き上げた不動の定番「夫婦あなごめし」や、煮穴子の表面を香ばしく炙った「炙り煮あなごめし」もご用意しております。食感の違いを食べ比べるお土産としても選ばれています。</p>
+                <h4>夫婦（めおと）あなごめし<br>炙り煮あなごめし</h4>
+                <p>二本の穴子をじっくりやわらかく炊き上げた「夫婦あなごめし」と、煮穴子の表面を香ばしく炙った「炙り煮あなごめし」。次の旅には、煮穴子のやさしい口当たりもお楽しみください。</p>
               </div>
               <div class="epi-legal">広島駅構内の直営売店にて毎日お取り扱いしております。</div>
             </div>
@@ -1895,8 +1872,8 @@
 
         <!-- Single Focused CTA with Top & Bottom Microcopy -->
         <div class="single-cta-wrap">
-          <div class="microcopy-top">次回の乗車前、発車3分前でも立ち寄れる新幹線改札内・駅ビルの売店をご案内します</div>
-          <a href="https://ekibento.co.jp/shop/" target="_blank" rel="noopener" class="cta-outline">広島駅構内の売店マップを見る（所要30秒）</a>
+          <div class="microcopy-top">新幹線改札内と駅ビルの売店をご案内します。</div>
+          <a href="https://ekibento.co.jp/shop/" target="_blank" rel="noopener" class="cta-outline">広島駅構内の売店マップを見る</a>
           <div class="microcopy-bottom">※「活（かつ）あなごめし」は通販を行っておらず、広島駅構内売店のみでのお渡しとなります。</div>
         </div>
       </div>
@@ -2019,10 +1996,10 @@
               <span class="tri-kicker">PROLOGUE</span>
               <h3 class="tri-h3">通販では届かない、<br>駅の厨房から届く熱と香り。</h3>
               <p class="tri-p" style="margin-bottom:10px;">
-                「活（かつ）あなごめし」はインターネット通販を行っていません。広島駅の厨房で職人が穴子を焼き上げ、丁寧に切り分けて八角の折へ重ね、売店へそのまま届けているからです。広島駅を訪れた方だけが出会える一期一会の一折です。
+                広島駅の厨房で、熟練のスタッフが穴子を焼き上げ、手で切り分けて八角の折に重ねます。そのまま駅の売店へお届けする「活（かつ）あなごめし」は、広島駅でお求めいただける一折です。インターネット通販は行っておりません。
               </p>
               <img src="./assets/product_hero_dark.webp" alt="掛け紙と八角の折" loading="lazy" decoding="async" style="width:100%; height:168px; object-fit:cover; border:1px solid rgba(197,160,89,0.32); display:block;">
-              <div style="font-size:10.8px; color:#d9d0c0; margin-top:4px;">躍動する穴子の墨絵掛け紙と、八角の折に重ねた焼き穴子</div>
+              <div style="font-size:10.8px; color:#d9d0c0; margin-top:4px;">穴子の墨絵をあしらった掛け紙と八角の折</div>
             </div>
 
             <div style="border:1px solid rgba(197,160,89,0.34); background:rgba(255,255,255,0.03); padding:10px;">
@@ -2045,12 +2022,11 @@
 
               <!-- Craft Beer -->
               <div style="display:flow-root; padding:9px; border:1px solid rgba(197,160,89,0.28); background:rgba(255,255,255,0.02); margin-bottom:10px;">
-                <img src="./assets/craft_beer.webp" alt="活あなごめし専用クラフトビール" loading="lazy" decoding="async" style="float:left; width:74px; height:60px; object-fit:contain; background:#050506; margin:0 9px 4px 0;">
                 <div>
                   <div style="font-size:10.5px; color:var(--gold-bright); letter-spacing:0.08em;">広島駅売店 ｜ 期間・数量限定</div>
-                  <strong style="font-size:13.6px; color:var(--ivory); display:block; margin:2px 0 4px;">活あなごめし専用ビール</strong>
+                  <strong style="font-size:16.5px; color:var(--ivory); display:block; margin:2px 0 4px;">活あなごめし専用ビール</strong>
                   <p class="tri-p">
-                    当社と広島のブルワリー（HIROSHIMA PEACE BEER）が、活あなごめしをよりおいしくお召し上がりいただけるよう共同開発した「和山椒香るベルジャンホワイト（Alc.4.5%・350ml）」。期間・数量限定の特別なひと時をどうぞ。
+                    活あなごめしをよりおいしく召し上がっていただけるよう、当社と広島のブルワリー（HIROSHIMA PEACE BEER）が共同開発しました。和山椒が香るベルジャンホワイトです。<br><span style="display:block;color:#e2c17c;margin-top:0.7em;font-size:.94em;">アルコール分 4.5%　内容量 350ml</span>
                   </p>
                 </div>
               </div>
@@ -2060,7 +2036,6 @@
 
               <!-- Sibling Ekiben -->
               <div style="display:flow-root; padding:9px; border:1px solid rgba(197,160,89,0.22); background:rgba(255,255,255,0.02);">
-                <img src="./assets/sibling_meoto.webp" alt="夫婦あなごめし" loading="lazy" decoding="async" style="float:left; width:78px; height:58px; object-fit:cover; margin:0 9px 4px 0;">
                 <div>
                   <div style="font-size:10.5px; color:var(--gold);">「焼」と「煮」の二つの系譜</div>
                   <strong style="font-size:13.6px; color:var(--ivory); display:block; margin:2px 0 3px;">夫婦あなごめし・<wbr><span style="white-space:nowrap;">炙り煮あなごめし</span></strong>
@@ -2076,7 +2051,7 @@
               <div style="display:flex; align-items:center; gap:10px; padding:8px 10px; border:1px solid var(--gold); background:rgba(197,160,89,0.07); margin-bottom:8px;">
                 <div id="pamphlet-qrcode"></div>
                 <div>
-                  <div style="font-size:13px; font-weight:700; color:var(--gold-bright); margin-bottom:2px;">◀ 十五秒の焼き音と七つの手仕事を聴く</div>
+                  <div style="font-size:13px; font-weight:700; color:var(--gold-bright); margin-bottom:2px;">◀ 二度焼きを映像で（十五秒）</div>
                   <div style="font-size:11.6px; color:#eee7da; line-height:1.45;">
                     弁当工房「あじろや」での二度焼き映像と物語をスマートフォンでご覧いただけます。
                   </div>
@@ -2119,13 +2094,13 @@
                 <img src="./assets/lid_calligraphy_light.webp" alt="活あなごめし あじろや" loading="lazy" decoding="async" style="width:100%; height:auto; display:block;">
               </div>
               <div class="v-rl" style="font-size:12px; color:var(--gold-bright); letter-spacing:0.14em; text-shadow:0 2px 10px #000;">
-                広島名物 ［ かつあなごめし ］
+                活（かつ）あなごめし
               </div>
             </div>
 
             <div style="position:relative; z-index:4; text-align:center; padding-bottom:6px;">
               <div style="background:rgba(5,5,6,0.78); padding:7px 12px; border-radius:4px; border:1px solid rgba(197,160,89,0.28); margin-bottom:12px; font-size:12.3px; color:#f0eadf; line-height:1.6;">
-                串打ち・白焼き・蒸し・秘伝ダレ「二度焼き」読本
+                串打ち・白焼き・蒸し・秘伝の二度焼き
               </div>
               <div style="font-size:11.6px; letter-spacing:0.12em; color:var(--gold-bright); margin-bottom:4px; text-shadow:0 2px 8px #000;">広島駅新幹線改札内　弁当工房</div>
               <img src="./assets/ajiroya_sign_logo.webp" alt="あじろや" loading="lazy" decoding="async" style="height:34px; width:auto; display:block; margin:0 auto; filter:drop-shadow(0 2px 10px rgba(0,0,0,0.9));">
@@ -2136,137 +2111,46 @@
 
       <!-- SHEET 2: INSIDE 3-PANEL SPREAD (100mm | 100mm | 97mm) -->
       <div class="sheet-label-bar" style="margin-top:48px;">
-        <strong>【ウラ面（中面3面パノラマ）】左：活〆・串打ち・白焼き（100mm）｜ 中央：秘伝ダレ二度焼き・出汁飯・手切り（100mm）｜ 右：お品書き＆三つの順序（97mm）</strong>
+        <strong>【中面】左　七つの手仕事（一〜五）｜ 中央　手仕事（六・七）とあなご文化、三つの順序 ｜ 右　八角の折のお品書き</strong>
         <span>全開時に左から右へ読み進める見開き構成</span>
       </div>
       <div class="trifold-scroll">
         <div class="trifold-sheet inside">
-          <!-- INSIDE LEFT (100mm): Craft 1 (Sumie), 2 (Skewering), 3 (Suyaki) -->
-          <div class="tri-panel tri-inside-dark">
-            <span class="fold-tag">中面・左（100mm）</span>
-            <div>
-              <span class="tri-kicker">AUTHENTIC KITCHEN CRAFT</span>
-              <h3 class="tri-h3" style="margin-bottom:6px;">一折を支える、厨房の手仕事</h3>
 
-              <div class="tri-craft-card" style="padding-top:7px; margin-bottom:9px;">
-                <img src="./assets/craft_katsu_sumie.webp" alt="一、活〆穴子" loading="lazy" decoding="async" style="height:86px; margin-bottom:5px;">
-                <div class="tri-craft-head">
-                  <span>一、活〆</span>
-                  <strong>直火に耐えうる、活〆穴子の身の締まり</strong>
-                </div>
-                <p class="tri-p">
-                  鮮度を保った活〆の穴子を用い、直火を通しても身が縮まず弾力と澄んだ脂が残る個体を見極めます。
-                </p>
-              </div>
-
-              <div class="tri-craft-card" style="padding-top:7px; margin-bottom:9px;">
-                <img src="./assets/pamphlet_skewer_wide.webp" alt="二、串打ち" loading="lazy" decoding="async" style="height:126px; object-position:center top; margin-bottom:5px;">
-                <div class="tri-craft-head">
-                  <span>二、串打ち</span>
-                  <strong>毎朝、厨房で一本ずつ金串を打つ</strong>
-                </div>
-                <p class="tri-p">
-                  金網は使わず、毎朝職人が身の厚みを確かめながら金串を打ち、反りや崩れを防いで均一に火を通します。
-                </p>
-              </div>
-
-              <div class="tri-craft-card" style="padding-top:7px;">
-                <img src="./assets/craft_suyaki.webp" alt="三、白焼き" loading="lazy" decoding="async" style="height:86px; margin-bottom:5px;">
-                <div class="tri-craft-head">
-                  <span>三、白焼き</span>
-                  <strong>赤熱の火床で余分な脂を落とし旨みを締める</strong>
-                </div>
-                <p class="tri-p">
-                  最初はタレを付けずに白焼きし、直後の「蒸し」でふっくら膨らむ土台を作ります。
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- INSIDE CENTER (100mm): Craft 4/5 (Steaming + Tare Dip + Double Roast), 6/7 (Dashi Rice & Slicing), Setouchi Culture -->
-          <div class="tri-panel tri-inside-dark">
-            <span class="fold-tag">中面・中央（100mm）</span>
-            <div>
-              <div class="tri-craft-card" style="border-top:none; padding-top:0; margin-bottom:9px;">
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:5px;">
-                  <img src="./assets/pamphlet_tare_pour.webp" alt="蒸し上げた穴子にお玉で秘伝ダレを掛ける場面" loading="lazy" decoding="async" style="height:80px; margin-bottom:0;">
-                  <img src="./assets/craft_fillets.webp" alt="二度焼き上がり" loading="lazy" decoding="async" style="height:80px; margin-bottom:0;">
-                </div>
-                <div class="tri-craft-head" style="display:block;">
-                  <span style="margin-right:7px;">四・五、秘伝ダレ二度焼</span>
-                  <strong>蒸し上げた身へ秘伝ダレを纏わせ香ばしく焼く</strong>
-                </div>
-                <p class="tri-p">
-                  蒸し工程でふっくら柔らかく仕立てた串へ秘伝のタレをたっぷりと回しかけ、仕上げの二度焼きで黄金色の照りを引き出します。
-                </p>
-                <img src="./assets/tare_roast_2399.webp" alt="秘伝ダレをまとわせた穴子を火床で焼く様子" loading="lazy" decoding="async" style="height:80px; margin:6px 0 0;">
-              </div>
-
-              <div class="tri-craft-card" style="padding-top:7px; margin-bottom:9px;">
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:5px;">
-                  <img src="./assets/craft_rice.webp" alt="あなご出汁飯" loading="lazy" decoding="async" style="height:80px; margin-bottom:0;">
-                  <img src="./assets/pamphlet_hand_cut.webp" alt="包丁で焼き穴子を切り分ける手元" loading="lazy" decoding="async" style="height:80px; margin-bottom:0;">
-                </div>
-                <div class="tri-craft-head" style="display:block;">
-                  <span style="margin-right:7px;">六・七、出汁飯と手切り</span>
-                  <strong>あなご出汁ご飯と、駅の厨房での丁寧な手切り</strong>
-                </div>
-                <p class="tri-p">
-                  冷めても風味が広がるあなご出汁炊きご飯の上へ、駅の厨房で丁寧に包丁を入れた焼き穴子を八角の折へ隙間なく重ねます。
-                </p>
-              </div>
-            </div>
-
-            <div style="padding:8px 10px; border:1px solid rgba(197,160,89,0.3); background:rgba(197,160,89,0.05);">
-              <span class="tri-kicker">SETOUCHI HERITAGE</span>
-              <strong style="display:block; font-size:13.5px; color:var(--ivory); margin-bottom:4px; line-height:1.45;">
-                穏やかな瀬戸内が育んだ、<br>広島の「あなご文化」を次世代に。
-              </strong>
-              <p class="tri-p" style="font-size:12px; line-height:1.45;">
-                1970年代の山陽新幹線広島乗り入れとともに誕生した当社のあなご駅弁。半世紀にわたり受け継いだ技を日々磨き続け、広島の穴子文化を次の世代へ手渡してまいります。
-              </p>
-            </div>
-          </div>
-
-          <!-- INSIDE RIGHT (97mm): Oshinagaki & 3-Step Tasting -->
-          <div class="tri-panel tri-inside-lacquer">
-            <span class="fold-tag">中面・右（97mm）</span>
-            <div>
-              <span class="tri-kicker">OSHINAGAKI &amp; TASTING</span>
-              <h3 class="tri-h3">お品書きと、三つの順序</h3>
-
-              <div style="position:relative; margin-bottom:10px; border:1px solid rgba(197,160,89,0.35);">
-                <img src="./assets/oshinagaki_open_box_hd.webp" alt="八角の折 お品書き" loading="lazy" decoding="async" style="width:100%; height:185px; object-fit:cover; display:block;">
-              </div>
-
-              <div style="display:grid; gap:6px; font-size:12px; line-height:1.45; color:#eee7da;">
-                <div><strong style="color:var(--gold-bright);">一、二度焼き活（かつ）あなご</strong> ── 白焼き・蒸し・秘伝ダレ二度焼きのふっくら香ばしい穴子。<span style="display:block; font-size:10.8px; color:#f0ce9c;">※目視確認を行っておりますが、性質上まれに小骨が残る場合がございます。お召し上がりの際はご注意ください。</span></div>
-                <div><strong style="color:var(--gold-bright);">二、あなご出汁炊きご飯</strong> ── 焼き穴子の香ばしさを下から支える特製出汁ご飯。</div>
-                <div><strong style="color:var(--gold-bright);">三、別添・秘伝の追いダレ</strong> ── 途中で回しかけてコクと艶の変化を愉しむ自家製ダレ。</div>
-                <div><strong style="color:var(--gold-bright);">四、奈良漬 ／ 五、生姜甘酢漬</strong> ── 芳醇な酒粕の歯ごたえと甘酢の清涼感が際立つ箸休め。</div>
-              </div>
-            </div>
-
-            <div style="border-top:1px solid var(--gold-line); padding-top:10px;">
-              <div style="font-size:13.6px; font-weight:700; color:var(--gold-bright); margin-bottom:7px; text-align:center; letter-spacing:0.08em;">
-                一折を味わい尽くす、三つの順序
-              </div>
-              <div style="display:grid; gap:6px; font-size:12px; line-height:1.45; color:#eee7da;">
-                <div style="padding:5px 8px; background:rgba(255,255,255,0.03); border-left:2px solid var(--gold);">
-                  <strong style="color:var(--ivory);">其の一｜最初はタレをかけずに一口</strong><br>
-                  白焼き・蒸し・二度焼きならではの食感と出汁ご飯の甘みが際立ちます。
-                </div>
-                <div style="padding:5px 8px; background:rgba(255,255,255,0.03); border-left:2px solid var(--gold);">
-                  <strong style="color:var(--ivory);">其の二｜中盤から「追いダレ」をひと回し</strong><br>
-                  小瓶の秘伝ダレをかけると深いコクが重なり、後半の味わいが一変します。
-                </div>
-                <div style="padding:5px 8px; background:rgba(255,255,255,0.03); border-left:2px solid var(--gold);">
-                  <strong style="color:var(--ivory);">其の三｜奈良漬と生姜で余韻を整える</strong><br>
-                  合間に箸休めを挟むことで、最後の一粒まで飽きずに堪能できます。
-                </div>
-              </div>
-            </div>
-          </div>
+    <div class="tri-panel tri-inside-dark book-panel"><span class="fold-tag">中面・左（100mm）</span>
+      <header class="book-head"><span>CHAPTER I　／　広島駅の厨房から</span><h2>一折を支える、七つの手仕事</h2></header>
+      <div class="book-work"><h3><b>一、</b>下ごしらえ</h3><p>開いた穴子の形を整え、串打ちに備えます。</p></div>
+      <div class="book-work"><h3><b>二、</b>串打ち</h3><p>毎朝、熟練のスタッフが身の厚みを確かめながら、一本ずつ金串を打ちます。</p></div>
+      <div class="book-work"><h3><b>三、</b>白焼き</h3><p>タレをつけずに焼き、余分な脂を落とします。</p></div>
+      <div class="book-work"><h3><b>四、</b>蒸しと秘伝のタレ</h3><p>ふっくらと蒸し上げた身に、穴子の骨から取った出汁を生かした秘伝のタレをかけます。</p></div>
+      <figure class="book-photo pour"><img src="./assets/pamphlet_tare_pour.webp" alt="蒸し上げた穴子に秘伝のタレを回しかける様子" loading="lazy" decoding="async"></figure>
+      <div class="book-work"><h3><b>五、</b>二度焼き</h3><p>もう一度火にかけ、タレに照りが出るまで香ばしく焼き上げます。</p></div>
+      <figure class="book-photo grill"><img src="./assets/craft_fillets.webp" alt="二度焼きで照りが出た焼き穴子" loading="lazy" decoding="async"></figure>
+    </div>
+    <div class="tri-panel tri-inside-dark book-panel"><span class="fold-tag">中面・中（100mm）</span>
+      <div class="book-work"><h3><b>六、</b>出汁飯</h3><p>穴子の出汁でふっくらと炊き上げたご飯を、八角の折に敷き詰めます。</p></div>
+      <div class="book-work"><h3><b>七、</b>手切り</h3><p>熟練のスタッフが焼き穴子を一切れずつ切り分け、出汁ご飯の上に重ねます。</p></div>
+      <figure class="book-photo cut"><img src="./assets/pamphlet_hand_cut.webp" alt="焼き穴子に包丁を入れ、一切れずつ切り分ける手元" loading="lazy" decoding="async"></figure>
+      <div class="book-culture">
+        <header class="book-head"><span>CHAPTER II</span><h2>広島の「あなご文化」を次世代へ</h2></header>
+        <p>香ばしく焼いた穴子も、やわらかく煮た穴子も。広島駅弁当は、一折の駅弁を通して広島のあなご文化を次の世代へ伝えていきます。</p>
+      </div>
+      <div class="book-guide">
+        <header class="book-head"><span>HOW TO ENJOY</span><h2>一折を味わう、三つの順序</h2></header>
+        <div class="book-step"><h3><b>其の一</b>まずはそのまま</h3><p>穴子と出汁ご飯を一緒にひと口。</p></div>
+<div class="book-step"><h3><b>其の二</b>追いダレをひと回し</h3><p>半分ほど召し上がったら、小瓶のタレを穴子とご飯に少しずつ。</p></div>
+<div class="book-step"><h3><b>其の三</b>合間に、箸休めを</h3><p>奈良漬や生姜で、口の中をさっぱりと。</p></div>
+      </div>
+    </div>
+    <div class="tri-panel tri-inside-lacquer book-panel"><span class="fold-tag">中面・右（97mm）</span>
+      <header class="book-head"><span>OSHINAGAKI</span><h2>八角の折のお品書き</h2></header>
+      <figure class="book-box"><img src="./assets/oshinagaki_open_box_hd.webp" alt="八角の折全体とお品書きの四品" loading="lazy" decoding="async"><b class="book-pin" style="left:51%;top:35%">1</b><b class="book-pin" style="left:85.5%;top:58%">2</b><b class="book-pin" style="left:19%;top:67%">3</b><b class="book-pin" style="left:52%;top:73%">4</b></figure>
+      <div class="book-item"><h3><b>1</b>二度焼き活（かつ）あなご</h3><p>穴子の骨から取った出汁をきかせた秘伝のタレで、香ばしく焼き上げました。</p></div>
+<div class="book-item"><h3><b>2</b>あなご出汁ご飯</h3><p>穴子の出汁でふっくらと炊いたご飯です。</p></div>
+<div class="book-item"><h3><b>3</b>別添の追いダレ</h3><p>小瓶のタレは、お好みの量を少しずつ。</p></div>
+<div class="book-item"><h3><b>4</b>箸休め</h3><p>浅漬けの奈良漬と、生姜の甘酢漬けです。</p></div>
+      <p class="book-warning">※目視で確認しておりますが、まれに小骨が残る場合がございます。お召し上がりの際はご注意ください。</p>
+    </div>
         </div>
       </div>
 
@@ -2494,9 +2378,22 @@
 
     // 4. Interactive Oshinagaki Pins
     function selectOshi(idx) {
-      document.querySelectorAll('.map-pin').forEach((p, i) => p.classList.toggle('active', i === idx));
-      document.querySelectorAll('.oshi-card').forEach((c, i) => c.classList.toggle('active', i === idx));
+      const pin = document.querySelectorAll('.map-pin')[idx];
+      document.getElementById('oshi-caption').textContent = pin.getAttribute('aria-label');
+      document.querySelectorAll('.map-pin, .oshi-card').forEach(el => {
+        const selected = (el.getAttribute('aria-controls') || el.id) === 'oshi-' + idx;
+        el.classList.toggle('active', selected);
+        el.setAttribute('aria-pressed', String(selected));
+      });
     }
+    document.querySelectorAll('.oshi-card').forEach(card => {
+      card.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          card.click();
+        }
+      });
+    });
 
     // 5. Switch LP / QR Card / A4 Tri-Fold Pamphlet Showcase
     let currentMode = 'lp';
